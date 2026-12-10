@@ -1,0 +1,200 @@
+﻿Task,,https://jira.fptplay.net/browse/FPTPLAY-4819,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,S29 Pending,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+STT,Ngày,Module,Sub - Module,Platform,QC,Câu hỏi của QC,Type,Evaluation,Status,PTSP confirm,Client,BE,Note,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1,6-Nov,Detail VOD,,Mobile ,Trampth2,"Docs đã final chưa vậy ạ?
+Em thấy một số mục chỉ list ra các đầu mục, không có thông tin chi tiết",Update,,Not yet,"Doc & fig tham gia upd trog quá trình dev & test
+Các trạng thái chung, đang upd nhé
+=> Check lại giúp a
+Đề xuất (cần PTSP xác nhận): Chỉ đánh dấu tài liệu Final khi toàn bộ mục có behavior, state, edge case và Figma tương ứng đã được cập nhật; trong thời gian dev/test, ghi rõ version và changelog để QC đối chiếu.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2,6-Nov,Detail VOD,D2G,Mobile ,Trampth2,"Detail của phần D2G define chưa rõ. Nhờ PROD update thông tin chi tiết
+Note: Docs chỉ để hình before/ after => Chưa có thông tin gì",Update,,Not yet,"=> Detail D2G/ Vietnam Airline/ Vietjet air
+Move Entry point view Danh sách tại Detail Flat thay vì chọn từ Floating button
+Các yêu cầu về UI/ Flow tại Card Item tại D2G/ Vietnam Airline/ Vietjet air giữ nguyên không thay đổi
+
+=> Áp dụng cho Detail D2G, Vietnam Airlines và Vietjet Air. Thay đổi trong Sprint 29 chỉ chuyển entry point Danh sách từ Floating Button sang Detail Flat. UI/Flow và business rule của từng Card Item giữ nguyên hiện trạng.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3,6-Nov,Detail VOD,,Mobile ,Trampth2,"Có apply cho nội dung Vietnam Airline/ Vietjet air không?
+Figma đang để UI D2G + Docs không define",Confirm,,Not yet,"có
+QC: Q&A số 2 + số 3 đang trả lời conflict với nhau. Prod check rõ và update đầy đủ giúp QC 
+=> Có áp dụng cho Vietnam Airlines và Vietjet Air. Phạm vi thay đổi giống D2G: hiển thị entry point Danh sách tại Detail Flat; không redesign Card Item hoặc thay đổi nghiệp vụ phát/tải nội dung.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4,6-Nov,Detail VOD,Playlist,Mobile ,Trampth2,"Trao đổi meeting ngày 6/11 thông tin playlist không có thay đổi 
+=> Docs define có thay đổi (Có mô tả before/ after)
+=> Chốt lại là có thay đổi không vậy ạ??",Confirm,,Inprogress,"Không thay đổi detail bottom sheet playlist (5.5.2. Danh sách Playlist — Bottom Sheet)
+-> Có thay đổi entry point mở bottom sheet (5.5.1. Danh sách Playlist — Detail Flat)
+Detail Flat sử dụng Thumbnail View; Bottom Sheet giữ presentation và behavior hiện tại.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5,11/6/2026,Detail VOD ,Button [Đọc Thêm],Mobile ,Ngocptn4,"1. Trường hợp những nội dung không có thông tin VOD + block ""Đạo điễn - Diễn viên"" có hiện thị button [Đọc thêm] không ạ
+2. Button [Đọc thêm] client hard hay API trả về ạ ?
+3. Có xảy ra trường hợp data ở card infor có nhưng primary info rỗng/ lỗi hay không ạ?",Update,,Not yet,"1. Có
+2. Client
+3. Có dữ liệu nhưng toàn bộ các field đều rỗng/ null (không có dữ liệu) => chưa hiểu câu hỏi
+QC: Đã update lại câu hỏi sô 3 nhờ BA trả lời giúp em 
+3. Nếu toàn bộ field Primary Info rỗng/null thì ẩn nút Đọc thêm và không giữ khoảng trống (state Hidden).",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6,11/6/2026,Detail VOD ,Label,Mobile ,Ngocptn4,"1. Label hiển thị tối đa bao nhiêu dòng ? Nếu hiển thị quá số dòng quy định sẽ hiển thị như thế nào ? 
+2. Thứ tự hiển thị label ?",Update,,Not yet,"Figma upd các trường hợp nhiều hơn số dòng quy định + lớp mờ
+QC:  Vậy số dòng quy định là bao nhiêu ạ ?
+Giới hạn hiển thị 
+- Tittle → Giới hạn 2 dòng, nhiều hơn hiển thị ""...""
+- Label Giải, Label Metadata & Text Metadata → Giới hạn 1 dòng, Vượt N dòng thì hiển thị lớp mờ (fade) theo Figma.
+- Các Icon → Không giới hạn hiển thị
+
+Thứ tự Label: 
+- Label Giải
+- Tittle 
+- Label Metadata
+- Text Metadata
+- Các Icon Like, Share, D2G và AI Comment",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8,11/6/2026,Detail VOD ,Thứ tự block theo loại nội dung,Mobile ,Ngocptn4,"Docs: 4.1 VOD bộ/Series: Player → Pin Subscription (nếu có) → Shoppertainment (nếu có) → Card Info → Danh sách Series → Bình luận → Short Videos (nếu có) → Season → Trailers → Liên quan.
+1.  Hiện tại Figam đang define : 
+ + Tablet Portrait/ Landcaps:  Player → Pin Subscription (nếu có) → Shoppertainment (nếu có) → Card Info →Danh sách -> Bình luận -> Short video -> các Seasons -> Đề xuất cho bạn 
+​ + Mobile: Player → Pin Subscription (nếu có) → Shoppertainment (nếu có) → Card Info →Danh sách -> Bình luận -> Short video -> Đề xuất cho bạn -> Seasons
+=> Nhờ PTSP đồng bộ docs với figma giúp em ạ",Update,,Not yet,"check lại giúp a
+QC: Dạng Lanscape em thấy vẫn chưa được đồng bộ. PTSP check lại giúp em
+
+VOD bộ/Series – Tablet Landscape: Player → Pin Subscription (nếu có) → Shoppertainment (nếu có) → Bình luận → Card Info → Danh sách → Short Videos (nếu có) → Season → Trailers → Đề xuất cho bạn.
+
+",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,11/6/2026,Detail VOD ,Button [Đọc Thêm],Mobile ,Ngocptn4,Trường hợp không có Primary Info có Ẩn button [Đọc thêm] không ạ ? Nếu có bổ sung figma và update doc giúp em ,Update,,Not yet,"Chỗ này có state ""Hidden"" - này cho TH vào nội dung đã hạ
+Xem tại 5.4. Card Infor và Đọc thêm
+QC: Nội dung đã hạ là sẽ ẩn nội dung trên app, vậy State Hidden của button [Đọc thêm] được áp dụng cho trường hợp nào ạ ? BA define rõ giúp em ạ
+State Hidden của nút Đọc thêm áp dụng khi không có Primary Info (field rỗng/null). Nội dung đã hạ thì không hiển thị trên app nên không phải case của state này; doc 5.4 đã sửa lại dòng này.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10,11/6/2026,Detail VOD ,Danh sách,Mobile ,Ngocptn4,"Trường hợp nhấn chọn danh sách tập dạng số/ dạng poster -> Mở dạng fullscreen 
+1. Sẽ hiển thị là Button [Danh sách]  hay button [Danh sách phát]
+2. Nhấn vào button [Danh sách/ danh sách phát] sẽ hiển thị dạng danh Number View hay Thumbnail View ?",Update,,Not yet,"1. button Danh sách phát
+2. Thumbnail View
+QC: Update doc giúp em ạ
+Done",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11,11/9/2026,Detail VOD ,,Mobile ,Ngocptn4,Bổ sung trường hợp mới ra 1 tập ở dạng number view  ạ,Update,,Done,done,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12,11/9/2026,Detail VOD ,Danh sách,Mobile ,Ngocptn4," Trường hợp tập ở block ""Danh sách"" rỗng sẽ hiển thị ntn ?",Update,,Done,"ẩn block, đẩy các block dưới lên, không tạo khoảng trống",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,11/9/2026,Detail VOD ,Danh sách,Mobile ,Ngocptn4,Trường hợp đang mở tập ở dạng Thumnail -> Nhấn button Back -> Vào lại detail sẽ hiển thị danh sách tập ở dạng number view hay thumnail view ?,Confirm,,Done,Thumbnail View: lưu style user chọn lần gần nhất; vào lại Detail hiển thị đúng style đó. Chưa có lựa chọn thì mặc định Number View.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Season ,Mobile ,Ngocptn4,"Docs: Nếu nội dung chỉ có 1 Season > chỉ hiển thị text, ẩn icon mở Dropdown
+=> Nhờ PTSP bổ sung figma cho trường hợp chỉ có 1 season",Update,,Inprogress,"Chỉ có 1 Season: hiển thị text, ẩn icon Dropdown, không tap được. PTSP bổ sung Figma.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Season ,Mobile ,Ngocptn4,Trường hợp Title  Season  tại Dropdown rỗng/ lỗi API/ null hiển thị ntn ?,Update,,Not yet,"- Title Season không có data (rỗng/ null) -> vẫn hiện item Season để Chọn, nhưng trống title
+QC: Nhờ PTSP bổ sung figma giúp em 
+Title Season rỗng/null: vẫn hiện item Season để chọn, title để ""-"". PTSP bổ sung Figma.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Season ,Mobile ,Ngocptn4," Khi user đang xem tập bất kì tại Season 1 và chọn Season 2 tại dropdown, Bottomsheet sẽ hiển thị như thể nào ạ 
+- Hiển thị  loading tại danh sách 
+- Hay giữ danh sách Season cũ cho đến khi tải thành công? ",Update,,Not yet,"loading tại danh sách 
+QC: Bổ sung figma + update doc giúp em ạ
+Hiển thị loading tại vùng danh sách, không hiển thị lẫn item Season cũ và mới. Player tiếp tục phát item hiện tại. Nếu tải lỗi thì giữ Season và dataset trước đó, hiện error. Update doc và Figma.
+Đề xuất chốt: Khi chọn Season khác, Dropdown hiển thị Season vừa chọn và vùng danh sách chuyển sang loading. Nếu tải lỗi, giữ Season vừa chọn, hiển thị error state kèm nút “Thử lại”; không trộn/hiển thị lại dataset Season cũ. Player vẫn phát item hiện tại và không bị ảnh hưởng. Cần đồng bộ lại doc 5.5.2 và Figma.","IOS: Câu trả lời ở cột K và doc đang lệch nhau ở trường hợp lỗi:
+- Cột K: tải lỗi thì giữ Season và danh sách trước đó, hiện error.
+- Doc 5.5.2 (Error Rule): hiện error state, Dropdown hiển thị Season vừa chọn bị lỗi.
+Nhờ BA chốt 1 cách. Đề xuất: Dropdown giữ Season vừa chọn + màn lỗi có nút ""Thử lại"" (Figma đã có frame này), Player không bị ảnh hưởng.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Season ,Mobile ,Ngocptn4,"Docs: Tap ngoài Season Dropdown đóng Dropdown.
+=> Khi user mở Dropdown Season rồi chọn ra ngoài vùng Dropdown. Vậy khi user nhấn nút Back của thiết bị thì hành xử ntn ạ ?",Update,,Inprogress,"chỗ này theo hiện trạng nha N.
+Đề xuất: Back thiết bị đóng Dropdown trước, chưa đóng Bottom Sheet. Cần Client xác nhận hiện trạng
+Đề xuất chốt theo platform: Android — Back đóng Dropdown trước, chưa đóng Bottom Sheet. iOS — không có Back vật lý; tap ngoài Dropdown (kể cả nút X khi Dropdown đang mở) chỉ đóng Dropdown. Đóng Dropdown mà không chọn Season khác thì không loading/không gọi lại API.","IOS: iPhone/iPad không có nút Back vật lý nên case này không áp dụng cho iOS.
+Trên iOS, khi Dropdown Season đang mở:
+- Chạm ra ngoài Dropdown (kể cả chạm nút X của sheet): chỉ đóng Dropdown, Bottom Sheet giữ nguyên.
+- Đóng Dropdown mà không chọn Season khác: giữ Season đang xem, không loading, không tải lại danh sách.
+Đề xuất doc ghi rõ: chỉ chuyển sang loading khi user chọn một Season khác Season hiện tại (doc đang ghi ""Đóng Dropdown → loading"", dễ hiểu là đóng nào cũng load).",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Chip Trailer & Episode,Mobile ,Ngocptn4,"Docs: Matrix 
+Trường hợp có 20 Trailer và 0 Episode, tài liệu quy định chỉ tạo một chip Trailer nên không hiển thị thanh Chip. Vậy nếu có 20 Trailer và 1 Episode thì sẽ hiển thị Tab chip như thế nào ?",Update,,Inprogress,"Trailer, 1-1 (tổng 21 item, tạo được 2 chip).",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Chip Trailer & Episode,Mobile ,Ngocptn4,"Khi có 31 Episode hoặc tập phát sóng gần nhất là tập lẻ nằm ngoài tab chip , sẽ hiển thị format như thế nào ?
+VD: Khi Episode có số lượng 16, chip được đặt tên là 1-15 và 16 hay 1-15 và 16-16",Update,,Inprogress,"1-15 và 16-16
+Nhóm 4: Nếu số VOD còn lại nhỏ hơn 15 (ví dụ 46-50), tên nhóm sẽ là ""46-50"".
+Nhóm cuối dùng range thực tế: 16 Episode → 1-15 và 16-16.
+Đề xuất: Nhóm cuối luôn dùng range đầy đủ theo vị trí item, kể cả chỉ có 1 item: 16 tập → “1-15”, “16-16”; 31 tập → “1-15”, “16-30”, “31-31”. Sửa Matrix trong doc cho đồng nhất.","IOS: Đã thống nhất nhóm cuối dùng range thực tế (16-16, 31-31), nhưng bảng Matrix ví dụ trong doc vẫn ghi ""1-15, 16"" và ""1-15, 16-30, 31"". Nhờ BA sửa Matrix cho khớp để QC/dev không hiểu khác nhau.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20,11/9/2026,Detail VOD ,Bottom Sheet Danh sách - Chip Trailer & Episode,Mobile ,Ngocptn4,"Khi user đang ở tabchip 16-30, sau đó chọn tập thuộc tabchip 1-15, hệ thống có tự động cập nhật active chip ngay khi bắt đầu cuộn hay chỉ cập nhật sau khi cuộn hoàn tất?",Update,,Inprogress,"Chọn chip: active ngay chip được chọn, giữ trong lúc cuộn, Scroll Spy đồng bộ lại khi cuộn xong. 
+User tự cuộn: chip cập nhật ngay khi item đầu tiên đang thấy đổi section. 
+Tap item và Scroll Spy độc lập, tap item theo hiện trạng.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21,11/9/2026,Detail VOD ,,Mobile ,Ngocptn4,Trường hợp nội dung có tập là 1 A ; 1B;  2 A .....  thì hiển thị tabchip như thế nào ạ ?,Update,,Not yet,"tab chip chỉ check theo số lượng item 
+QC: Tabchip chỉ check theo sl item 
+ => vậy VD: có 30 tập 1A ->  30B sẽ fom tab chip [1A -> 8A] [ 8B -> 30 A] hay sao ạ. Define rõ giúp em trường hợp nội dung có tập là 1A; 1B; 2A; 2B  ..... ạ
+Chip chia theo số lượng item (mỗi chip tối đa 15 item), đúng thứ tự API, không parse từ title. -> nếu hiển thị [1A -> 8A] là lỗi
+Đề xuất: Chia chip theo vị trí item trong danh sách API, tối đa 15 item/chip; không parse title tập. Với 30 item có title 1A, 1B… chip vẫn là “1-15” và “16-30”; title item giữ nguyên theo API.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22,11/9/2026,Detail VOD ,Danh sách,Mobile ,Ngocptn4,Khi vào detail VOD default danh sách dạng number view -> Nhấn button [<] -> Mở bottomsheet Danh sách -> Hiển thị danh sách tập dạng thumnail view đúng không ạ ?,Update,,Done,"Đúng. Bottom Sheet luôn mở ở Thumbnail View, không phụ thuộc View Toggle ở Detail Flat.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23,11/10/2026,Detail VOD ,Bình luận ,Mobile ,Ngocptn4,"Logic trước giờ: Tính năng Bình luận có thể on/off trên CMS
+=> Vậy trường hợp nội dung off tính năng Bình luận sẽ hiển thị UI ntn ạ? ",Update,,Not yet,"Ẩn preview Comment.
+QC: Bổ sung Figma giúp em ạ
+chỗ này đẩy các block dưới đẩy lên, không để khoảng trống, không cần frame figma. Check doc giúp a",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24,11/10/2026,Detail VOD ,Season,Mobile ,Ngocptn4,"
+​- Mô tả rõ flow Dropdown Season giúp em ạ. 
+- Chọn vào một season bất kỳ sẽ hành xử như thế nào?
+- Khi nhấn vào 1 Season bất kì trong list season -> Player + danh sách tập ở bottomsheet sẽ hành xử như thế nào ?",Update,,Done,"Chọn Season mới: Dropdown loading, tải Trailer và Episode của Season mới, thành công mới thay dataset, rồi tính lại chip và active state. Player tiếp tục phát item hiện tại cho tới khi user chọn tập thuộc Season mới.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25,11/10/2026,Detail VOD ,D2G,Mobile ,Trongvv6,"Docs có đề cập ""Move Entry point view Danh sách tại Detail Flat thay vì chọn từ Floating button"".
+Nhờ PTSP làm rõ Entry Point mới tại Detail Flat là gì? User sẽ xem danh sách trực tiếp trên màn hình VOD detail hay cần thao tác gì để mở danh sách?",Confirm,,Done,"User xem danh sách trực tiếp tại Detail Flat, không cần Floating button.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26,11/10/2026,Detail VOD ,D2G,Mobile ,Trongvv6,"Đối với nội dung D2G, hiện tại mình có 2 entry point để xem
+- Trang VOD detail khi nhấn chọn item từ các block
+- Trang VOD detail khi truy cập từ trang Nội dung tải xuống
+Mỗi Entry Point sẽ  hiển thị màn hình Detail khác nhau
+1. Nhờ PTSP bổ sung Figma hiển thị khi truy cập từ 2 entry point trên
+2. Hiện tại màn hình Detail VOD (khi nhấn chọn từ item ở các blocks) đã có tab Videos chứa danh sách các nội dung VOD. 
+Nhờ PTSP mô tả rõ danh sách VOD theo yêu cầu mới sẽ được hiển thị ở vị trí nào trên màn hình Detail?  Có thay thế tab Videos hiện tại hay được hiển thị độc lập?",Update,,Not yet,"1. PTSP bổ sung Figma cho 2 entry point. 
+2. Danh sách theo yêu cầu mới hiển thị độc lập tại Surface D2G, thay tab Videos hiện tại. PTSP xác nhận
+
+QC: Nhờ PTSP update thông tin vào docs và cho QC xin Figma ạ
+Đề xuất (cần PTSP xác nhận): Hai entry point dùng cùng Detail Surface và cùng block Danh sách mới. Block này thay thế tab Videos cũ, không hiển thị đồng thời hai danh sách. Khác biệt chỉ nằm ở trạng thái tải xuống/CTA theo nguồn truy cập. Cập nhật doc và Figma cho cả hai entry point.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27,11/10/2026,Detail VOD ,D2G,Mobile ,Trongvv6,"Tại màn hình Detail VOD (khi truy cập từ trang Nội dung tải xuống), danh sách VOD sẽ được sắp xếp theo thứ tự Cũ nhất hay Mới nhất?
+Hiện tại, danh sách VOD có thể filter theo Cũ nhất hoặc Mới nhất . Mặc định focus vào Cũ nhất. ",Update,,Not yet,"Mặc định trả theo thứ tự API trả về
+Bỏ Cũ nhât/ Mới nhất
+QC: Nhờ PTSP bổ sung vào docs giúp ạ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28,11/11/2026,Detail VOD ,"- 5.4. Card Infor và Đọc thêm
+- 5.5. Block Danh sách Playlist
+- 5.5.1. Block Danh sách Series
+- ",Mobile ,Ngocptn4,"QC chưa clear rõ các trạng thái mục 5.4; 5.5; 5..5.1 nhờ BA define rõ ạ
+Note: Như hình bên cạnh",Update,,Inprogress,"Check lại giúp anh
+Đề xuất bổ sung state chung cho 5.4/5.5/5.5.1: Loading → skeleton đúng kích thước block; Success có data → render; Success rỗng/null → ẩn block và dồn block dưới lên; Error → error/Retry trong phạm vi block, không ảnh hưởng Player và block khác. Riêng nút Đọc thêm: ẩn khi toàn bộ Primary Info rỗng/null.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29,11/11/2026,Detail VOD ,Bình luận ,Mobile ,Ngocptn4,Trường hợp chưa Login/ Login Queue hiển thị avatar tại khung bình luận ntn ạ ,Update,,Done,"Chưa login hoặc Login Queue: dùng avatar mặc định (guest)
+QC: Meeting chiều ngày 12/11 đã chốt giữ nguyên hiện trạng (floating toolbar)",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30,11/11/2026,Detail VOD ,Bình luận ,Mobile ,Ngocptn4,"1. Trường hợp nội dung chưa có bình luận hiển thị như thế nào ạ ?
+2. Trường hợp nội dung có số lượng 100, 1 nghìn, 100 nghìn, 1 triệu ... comment khung bình luận dạng collapse sẽ hiện thị như thế nào ạ ?",Update,,Not yet,"1. Chưa có bình luận (is_comment=1): vẫn hiển thị khung, «Bình luận (0)». 
+2. Số lượng lớn rút gọn theo format hiện trạng số của app (ví dụ 1K, 100K, 1M).
+QC: Update doc giúp em ạ",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31,11/11/2026,Detail VOD ,Card Infor và Đọc thêm,Mobile ,Ngocptn4,"Trường hợp nhấn button [Download] ở card infor sẽ hiện thị Ui tiến trình tải như thế nào ạ
+=> Bổ sung UI và define rõ giúp em ạ",Update,,Not yet,"Tiến trình tải giữ theo flow D2G hiện hành. PTSP xác nhận và bổ sung Figma.
+QC: Update doc giúp em ạ
+Đề xuất (cần PTSP xác nhận): Giữ nguyên flow D2G hiện hành. Sau khi nhấn Download, CTA chuyển tuần tự Waiting/Downloading (hiển thị % hoặc progress)/Paused/Error/Downloaded; cho phép Retry khi lỗi và Cancel theo flow hiện tại. Không tạo behavior mới nếu chưa có API/state tương ứng; bổ sung Figma theo từng state.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32,11/11/2026,Detail VOD ,Chip Trailer & Episode,Mobile ,Ngocptn4,User có thể swip trái/ phải để chuyển tabchip được không ạ  ,Update,,Done,"Có vuốt ngang để cuộn thanh chip; vuốt chỉ cuộn thanh, không tự đổi chip active hoặc nội dung.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33,11/12/2026,Detail VOD ,,Mobile ,Ngocptn4,"Trường hợp nội dung SCC và nội dung Sắp hạ sẽ hiển thị ntn ạ ?
+Bổ sung figma và define rõ giúp em",Update,,Inprogress,"Đề xuất (cần PTSP/BA xác nhận): Nội dung SCC và Sắp hạ vẫn dùng layout Detail VOD chung; chỉ bổ sung label/CTA theo metadata API hiện hành. Không hard-code theo client. Nếu nội dung hết quyền xem hoặc đã hạ thì chặn phát theo rule hiện hành; Figma cần đủ state có quyền, không có quyền và sắp hạ.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34,11/12/2026,Detail VOD ,,Mobile ,Ngocptn4,"Docs: Label Vương miện sẽ hiện thị ở top right
+=> Vậy label Vương miệng hiện thị ở những account nào ạ ?",Update,,Inprogress,Đề xuất (cần PTSP/BE xác nhận): Client chỉ hiển thị label Vương miện khi API trả entitlement/flag tương ứng; không tự suy luận theo loại account. BA/BE cần chốt mapping account/package → flag và behavior khi flag thiếu/null.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35,11/12/2026,Detail VOD ,Trailer ,Mobile ,Ngocptn4,"1. Nhấn vào chiptab Trailer sẽ hành xử ntn ạ ? 
+2. Nhờ PTSP bổ sung figma cho trường hợp focus vào tabchip Trailer ạ",Update,,Inprogress,"Đề xuất: Tap chip Trailer → chip Trailer active ngay và cuộn danh sách tới section Trailer; không tự phát trailer. Nếu đang auto-scroll, giữ active chip được chọn đến khi cuộn xong rồi Scroll Spy tiếp tục đồng bộ. Bổ sung Figma trạng thái default/active.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+36,11/12/2026,Detail VOD ,Tooltip,Mobile ,Ngocptn4,"Hiện tại khi vào detail VOD khi vừa cài app, có hiển thị tooltip của Gami tại button Share "" Chia sẻ để nhận 10 Gem + icon""
+=> Vậy khi có 4 tooltip mới sẽ hiển thị tooltip Gami trước hay 4 tooltip mới trước ạ ? ",Update,,Inprogress,"Đề xuất (cần PTSP xác nhận): Mỗi thời điểm chỉ hiển thị 1 tooltip. Ưu tiên tooltip Gami hiện hành trước, sau khi dismiss mới xét 4 tooltip mới theo thứ tự đã define; không xếp chồng. Mỗi tooltip phải có rule đã xem/tần suất riêng.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+37,11/12/2026,Detail VOD ,Tooltip,Mobile ,Ngocptn4,Trường hợp xoay ngang device có ẩn tooltip không ạ ? ,Update,,Inprogress,"Đề xuất: Khi xoay thiết bị, đóng tooltip để tránh sai anchor/layout; thao tác xoay không tính là user đã dismiss. Khi quay lại portrait, chỉ hiển thị lại theo rule tần suất nếu tooltip đó chưa được đánh dấu đã xem.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+38,11/12/2026,Detail VOD ,5.5.2. Danh sách Series — Bottom Sheet - Chuyển Season,Mobile ,Ngocptn4,"Doc: Chuyển Season chỉ thay đổi dataset trong bottom sheet Danh sách; Player tiếp tục phát item hiện tại cho tới khi user chọn item thuộc Season mới
+1. Khi nhấn button fullScreen -> chọn button [Danh sách phát] -> Hiện thị danh sách tập của season nào ?
+2. Đã load danh sách tập của Season 2 -> Nhấn button [X] -> vào lại bottom sheet -> Hiển thị danh sách tập của Season nào ạ ? ",Update,,Inprogress,Đề xuất chốt: (1) Mở Danh sách phát từ Fullscreen Player → hiển thị Season chứa item đang phát và scroll/focus item đó. (2) Đóng rồi mở lại Bottom Sheet trong cùng phiên Detail → giữ Season user chọn gần nhất và dataset đã tải. Rời Detail hoặc đổi nội dung → reset theo Season của item đang phát/default API.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+39,11/12/2026,Detail VOD ,Summary Bình luận ,Mobile ,Ngocptn4,Nhờ PTSP bổ sung figama cho trường hợp nhấn button Summary Bình luận ạ,Update,,Inprogress,"Đề xuất: Tap Summary Bình luận → mở màn/bottom sheet Summary theo thiết kế; trong lúc tải hiển thị loading, lỗi có Retry, không có summary thì ẩn CTA hoặc hiển thị empty state theo capability API. PTSP bổ sung Figma đủ default/loading/success/empty/error.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+40,11/12/2026,Detail VOD ,,Mobile ,Ngocptn4,"- Trường hợp nội dung không có data của các block (Short, Trailer, Season) sẽ hiển thị như thế nào ạ ? 
+- Bổ sung figma cho trường hợp này giúp em",Update,,Inprogress,"Đề xuất: Block Short/Trailer/Season không có data (rỗng/null) thì ẩn toàn bộ block, không để tiêu đề hoặc khoảng trống; các block dưới dồn lên. Nếu API lỗi, dùng error state của riêng block và không làm ảnh hưởng Player/block khác. Bổ sung Figma empty/error nếu khác layout chung.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+41,11/13/2026,Detail VOD ,,Mobile ,Ngocptn4,Trường hợp lỗi API =! có hiển thị thanh progress ở các item có bookmark không ạ ?,Update,,Inprogress,Đề xuất (cần BE xác nhận): Lỗi API danh sách mà không có dữ liệu hợp lệ → không hiển thị progress/bookmark giả; hiển thị error/Retry. Nếu có cache hợp lệ thì được hiển thị progress cache và đánh dấu dữ liệu cũ cho tới khi refresh thành công.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+42,11/13/2026,Detail VOD ,,Mobile ,Ngocptn4,Nhờ PTSP bổ sung figma cho trường hợp user tap diễn viên → Direct Detail Diễn viên.,Update,,Inprogress,Đề xuất: Tap diễn viên → mở Detail Diễn viên theo actor/person ID API. Trong lúc điều hướng hiển thị loading theo flow hiện hành; ID thiếu/null thì không cho tap; lỗi tải trang hiển thị error/Retry. PTSP bổ sung Figma trạng thái tappable/disabled/loading/error.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+43,11/13/2026,Detail VOD ,,Mobile ,Ngocptn4,Nhờ PTSP bổ sung Placeholder của các block khi loading ạ,Update,,Inprogress,"Đề xuất: Mỗi block dùng skeleton/placeholder bám đúng kích thước layout cuối để tránh layout shift; chỉ placeholder block đang tải, không khóa Player và block đã có dữ liệu. Quá thời gian hoặc lỗi → chuyển error/Retry theo từng block. PTSP bổ sung Figma cho các loại block.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+44,11/14/2026,Detail VOD ,Number view/ Thumnail view,Mobile ,Ngocptn4,"Doc: TH All eposide number = null -> thi ẩn luôn Danh sach số
+=> Vậy trường hợp thumnail view =null có ẩn luôn danh sách tập dạng thumnail không ạ ? 
+Nếu có bổ sung figma cho 2 trường hợp này giúp em ạ ",Update,,Inprogress,"Đề xuất chốt: All episode number null → ẩn Number View/option Number View và fallback Thumbnail View. Thumbnail null nhưng item vẫn tồn tại → không ẩn danh sách; dùng ảnh placeholder mặc định, vẫn hiển thị title/metadata và cho chọn tập. Chỉ ẩn toàn bộ Danh sách khi API trả danh sách item rỗng/null.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+45,11/17/2026,Detail VOD ,CMS,CMS,ThamNTH10,Phần thay đổi detail này có điều chỉnh gì ở CMS hay không ạ?,Confirm,,Inprogress,"Đề xuất (cần PTSP/BE xác nhận): Không điều chỉnh CMS nếu toàn bộ label, thứ tự block, entitlement và metadata dùng field/config hiện có. Nếu cần cấu hình mới (bật/tắt block, tooltip, SCC/Sắp hạ...) thì phải tách scope CMS/API, define field, default value và backward compatibility trước khi dev.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

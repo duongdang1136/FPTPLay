@@ -24,6 +24,7 @@
 | V1.1 | 27/10/2026 | Sprint 29 | Đặng Thái Dương (BA), Trần Bá Phước (Designer) | Đặng Anh Vũ | Cập nhật Phase 2: chuyển Danh sách tập, Bình luận và Playlist khỏi floating entry point sang Detail; thay tab Thông tin bằng nút **Đọc thêm**; Series tại Detail Flat có Number View mặc định và Thumbnail View, user chuyển view bằng toggle; Playlist luôn hiển thị Thumbnail View; VOD lẻ ẩn block Danh sách; cập nhật Bottom Sheet Series và D2G Surface. |
 | V1.2 | 12/11/2026 | Sprint 29 | Đặng Thái Dương (BA) | — | Cập nhật theo Q&A QC Mobile: hoàn thiện trạng thái dùng chung; phạm vi D2G/Vietnam Airlines/Vietjet Air; entry point Playlist/D2G; điều kiện Đọc thêm; Label; thứ tự block theo thiết bị; lưu View Style; Season Dropdown; chip Trailer/Episode; Bình luận và Download states. |
 | V1.3 | 13/11/2026 | Sprint 29 | Đặng Thái Dương (BA) | — | Cập nhật theo phương án PD/BE đã chốt: giữ Bình luận tại Floating Button; bổ sung tooltip tính năng mới; cấu hình ẩn/hiện hai mode và Label vương miện; điều chỉnh Season/Trailer theo loại nội dung; đồng bộ `pin_top`; bỏ filter D2G; bổ sung Airline ON; Playlist không dùng Navigation Chip; chưa áp dụng phân trang. |
+| V1.4 | 10/12/2026 | Sprint 29 | Đặng Thái Dương (BA) | — | Đồng bộ Q&A QC với tài liệu: quy tắc Title/Label, Season Dropdown trên iOS và khi mở lại Bottom Sheet, hành vi chip Trailer, empty block, Number/Thumbnail View, Diễn viên, placeholder loading; tách rõ các nội dung còn cần Product/BE/Client/Figma xác nhận. |
 
 ---
 
@@ -270,7 +271,10 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 - Primary Info có thể gồm Title đầy đủ, Label đầy đủ, Metadata đầy đủ, Warning Content, Mô tả và Thể loại.
 - Card Info có dữ liệu không đồng nghĩa Primary Info có dữ liệu. Nếu toàn bộ field Primary Info rỗng/null hoặc feature không áp dụng cho loại nội dung hiện tại, ẩn nút **Đọc thêm** và không giữ khoảng trống.
 - State Hidden của nút **Đọc thêm** không áp dụng cho nội dung đã bị hạ; nội dung đã hạ được xử lý ở cấp Detail/deeplink.
-- Label hiển thị tối đa 2 dòng. Nếu vượt quá 2 dòng, phần còn lại được che bằng lớp mờ theo Figma. Thứ tự Label giữ nguyên theo API; Client không tự sắp xếp lại.
+- Title hiển thị tối đa 2 dòng; vượt giới hạn thì truncate bằng `…`.
+- Label Giải, Label Metadata và Text Metadata hiển thị tối đa 1 dòng; phần vượt giới hạn được che bằng lớp mờ theo Figma.
+- Các icon action không giới hạn theo số dòng; layout/reflow theo Figma final.
+- Thứ tự hiển thị cố định: Label Giải → Title → Label Metadata → Text Metadata → các icon Like, Share, D2G và AI Comment. Trong từng nhóm, thứ tự dữ liệu giữ nguyên theo API; Client không tự sắp xếp lại.
 - Field thiếu được ẩn; không render label rỗng hoặc khoảng trống dư thừa.
 - Block diễn viên lồng tiếng dùng style `8 - Participant` khi có dữ liệu.
 - Sau khi thay đổi có hiệu lực, không duy trì song song tab Thông tin cũ.
@@ -281,7 +285,7 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 - Đóng Primary Info quay lại đúng scroll/player state của Detail.
 - Tap diễn viên mở đúng Detail Diễn viên.
 - Tap Download không đồng thời phát/chuyển nội dung. Button Download kế thừa Download/D2G flow hiện hành với các state: Default/Chưa tải, Queued, Downloading có tiến trình, Paused, Failed có Retry và Downloaded.
-- **Cần bổ sung Figma:** Label vượt 2 dòng và các trạng thái Download tại Card Info.
+- **Cần bổ sung Figma:** hiệu ứng che mờ khi Label Giải/Label Metadata/Text Metadata vượt giới hạn 1 dòng và các trạng thái Download tại Card Info.
 - **Cần xác nhận:** Primary Info được mở bằng Bottom Sheet, Pullup hay surface khác trong Figma final.
 
 ### 5.5. Block Danh sách Series
@@ -341,6 +345,9 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 - Không có Title và không xác định được Compact Label thì dùng fallback copy theo content contract hiện hành; không hiển thị item rỗng.
 - Series có đúng một Episode vẫn hiển thị block Danh sách với một item Number View.
 - API trả danh sách Episode rỗng thì ẩn toàn bộ block Danh sách, không giữ khoảng trống và đẩy các block phía sau lên.
+- Nếu mode Number View được bật nhưng toàn bộ Episode không có dữ liệu hiển thị hợp lệ cho Number View thì ẩn Number View; nếu Thumbnail View vẫn có dữ liệu hợp lệ thì hiển thị Thumbnail View và ẩn Toggle.
+- Nếu mode Thumbnail View được bật nhưng toàn bộ Episode không có dữ liệu card hợp lệ cho Thumbnail View thì ẩn Thumbnail View; nếu Number View vẫn có dữ liệu hợp lệ thì hiển thị Number View và ẩn Toggle.
+- Nếu cả hai mode đều không có item hợp lệ thì ẩn toàn bộ block Danh sách, không giữ khoảng trống. Ảnh thumbnail lỗi/thiếu nhưng item vẫn có định danh/title hợp lệ không được coi là dataset rỗng; card dùng placeholder theo mục 6.9.
 - Fullscreen Player sử dụng button **Danh sách phát**; chọn button mở danh sách bằng Thumbnail View, không kế thừa Number View tại Detail Flat.
 - Mặc định sắp xếp tập từ cũ đến mới và không hiển thị filter Cũ nhất/Mới nhất.
 - Bottom Sheet tiếp tục dùng list đầy đủ riêng; không bắt buộc giống presentation của Detail Flat.
@@ -413,6 +420,8 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 - Hiển thị tooltip tại vị trí được Jira/Figma quy định; nội dung, mũi tên, khoảng cách và trạng thái hiển thị theo Figma final.
 - Tooltip không thay đổi dữ liệu, mode Danh sách, Player hoặc entitlement.
 - Việc hiển thị lại/đã xem áp dụng theo rule được Client thống nhất từ Jira; không dùng tooltip như một entry point bắt buộc để mở Danh sách.
+- Tại một thời điểm chỉ hiển thị một tooltip để tránh chồng lấp. **Cần xác nhận:** thứ tự ưu tiên giữa tooltip Gami tại Share và bốn tooltip tính năng mới.
+- Khi chuyển sang Player landscape/fullscreen, tooltip đang hiển thị phải đóng/ẩn; khi quay lại portrait không tự hiển thị lại trong cùng lượt nếu đã được đánh dấu seen/dismissed theo rule Client.
 - Các state cần có trên Figma: Visible, Dismissed/Hidden và responsive trên Mobile/Tablet.
 
 #### 5.5.3. Detail Danh sách Series — Bottom Sheet
@@ -442,8 +451,8 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 **Behavior**
 
 - Nếu có nhiều Season, Season Dropdown hiển thị `Seasons: {tên season}`.
-- Nếu chỉ có một Season, hiển thị tên Season dạng text và ẩn icon mở Dropdown.
-- Nếu title Season rỗng/null, vẫn render item Season để chọn nhưng vùng title để trống; Client không tự tạo fallback.
+- Nếu chỉ có một Season, hiển thị tên Season dạng text, ẩn icon mở Dropdown và không cho tap mở Dropdown.
+- Nếu title Season rỗng/null, vẫn render item Season để chọn và hiển thị fallback `-`.
 - Dropdown trên 8 item cho phép cuộn; tên dài truncate theo component.
 - **BR-01 — Điều kiện hiển thị thanh chip:** nếu tổng số Trailer + Episode không vượt 15, ẩn toàn bộ thanh chip điều hướng.
 - **BR-02 — Một chip duy nhất:** nếu tổng item lớn hơn 15 nhưng sau khi grouping chỉ tạo được một chip, vẫn ẩn thanh chip vì không có giá trị điều hướng. Ví dụ 16 Trailer + 0 Episode chỉ có section Trailer.
@@ -481,11 +490,14 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 
 **Interaction Rules**
 
-- Tap ngoài Season Dropdown đóng Dropdown. Nút Back của thiết bị khi Dropdown đang mở chỉ đóng Dropdown và giữ Bottom Sheet; Back tiếp theo mới đóng Bottom Sheet.
-- Khi chọn Season mới, Dropdown đóng và vùng danh sách chuyển sang Loading; không hiển thị lẫn item Season cũ và mới. Tải thành công thì thay bằng Trailer/Episode Season mới và tính lại chip/active state. Nếu tải lỗi, hệ thống khôi phục Season và dataset trước đó, đồng thời hiển thị Error/Retry.
+- Tap ngoài Season Dropdown đóng Dropdown. Đóng Dropdown mà không chọn Season khác giữ nguyên Season/dataset, không loading và không gọi tải lại.
+- Android: khi Dropdown đang mở, Back hệ thống chỉ đóng Dropdown và giữ Bottom Sheet; Back tiếp theo mới đóng Bottom Sheet.
+- iOS/iPadOS không có Back vật lý: tap ngoài Dropdown, kể cả tap nút `X` của sheet khi Dropdown đang mở, chỉ đóng Dropdown và giữ Bottom Sheet; user tap `X` lần tiếp theo để đóng Bottom Sheet.
+- Chỉ khi user chọn Season khác Season hiện tại, Dropdown mới đóng và vùng danh sách chuyển sang Loading; không hiển thị lẫn item Season cũ và mới. Tải thành công thì thay bằng Trailer/Episode Season mới và tính lại chip/active state. Nếu tải lỗi, Dropdown giữ Season vừa chọn, vùng danh sách hiển thị Error có action **Thử lại**; không trộn/hiển thị dataset Season cũ. Player không bị ảnh hưởng.
 - Chọn Season trong Dropdown chỉ thay dataset Bottom Sheet; Player tiếp tục phát item hiện tại cho tới khi user chọn Trailer/Episode khác.
+- Trong vòng đời Detail hiện tại, hệ thống lưu Season cuối cùng đã tải thành công. Đóng rồi mở lại Bottom Sheet từ Detail hoặc button **Danh sách phát** trong Fullscreen sẽ hiển thị Season đó; nếu chưa từng đổi Season thì dùng Season gắn với item đang phát/default từ API.
 - Thanh chip hỗ trợ swipe/scroll ngang để xem chip bị khuất. Swipe chỉ di chuyển viewport chip, không tự thay đổi active chip.
-- Tap chip **Trailer** cuộn tới đầu section Trailer; không tự phát Trailer đầu tiên.
+- Tap chip **Trailer** chuyển chip sang Active/Focus ngay, cuộn tới đầu section Trailer và không tự phát Trailer đầu tiên. Focus/Active visual theo Figma final.
 - Tap chip Episode cuộn tới đầu section Episode tương ứng; không tự phát tập đầu tiên.
 - **BR-08 — Auto-select/Scroll Spy độc lập với Grouping:** chip active được xác định theo section chứa item đầu tiên đang nhìn thấy trong vùng danh sách; không phụ thuộc số lượng item trong section và không làm thay đổi cách grouping.
 - Nếu item đầu tiên đang nhìn thấy là Trailer, active chip **Trailer**, dù section Trailer có 1 hay nhiều item.
@@ -582,6 +594,8 @@ Block không có dữ liệu được ẩn, không giữ khoảng trống và c�
 - Chưa đăng nhập/Login Queue sử dụng avatar guest/default trong Comment surface theo hiện trạng.
 - Đóng Comment surface giữ nguyên Detail, Player và scroll state.
 - API Comment lỗi không ảnh hưởng các block khác tại Detail.
+- Số lượng bình luận trên Comment surface, nếu có, dùng format số hiện hành của app, ví dụ `1K`, `100K`, `1M`; nội dung chưa có bình luận hiển thị count `0` theo flow hiện hành.
+- Action **Summary Bình luận/AI Comment** tiếp tục theo flow hiện hành; **Cần bổ sung Figma:** surface và các state sau khi user tap action này.
 - Không map Floating Button Bình luận sang block mới cho tới khi có phương án PD/Figma khác được chốt.
 
 ### 5.8. Block Short Videos
@@ -874,7 +888,10 @@ Các mục 5.4, 5.5, 5.5.1 và các component khác kế thừa định nghĩa t
 - Không đóng toàn bộ Detail vì lỗi riêng của một block.
 - Không xóa dữ liệu hợp lệ của block khác.
 - Loading/Error hiển thị trong đúng vùng block.
+- Khi Loading, block dùng placeholder/skeleton đúng loại component và đúng kích thước theo Figma; placeholder không là tap target và không hiển thị dữ liệu cũ lẫn với dữ liệu đang tải.
 - Không cho tap item chưa tải đủ dữ liệu.
+- Khi API bookmark/progress lỗi hoặc không trả dữ liệu tin cậy, không hiển thị thanh progress giả định trên item; các metadata hợp lệ khác vẫn hiển thị.
+- **Cần bổ sung Figma:** placeholder Loading cho từng block/component.
 - **Cần xác nhận:** block nào dùng inline retry và block nào bị ẩn khi lỗi.
 
 ### 6.7. Yêu cầu đăng nhập
@@ -951,3 +968,7 @@ Các mục 5.4, 5.5, 5.5.1 và các component khác kế thừa định nghĩa t
 8. Action chi tiết khi tap item D2G Expired/Expiring và điều kiện login/entitlement.
 9. Mapping Log 37/918 và field phân biệt Detail/Bottom Sheet/Download-D2G/Airline ON surface.
 10. Figma final cho tooltip, Airline ON và các UI/state còn thiếu đã được raise trong Q&A.
+11. Business rule/UI cho nội dung SCC và nội dung **Sắp hạ**.
+12. Điều kiện account/entitlement cụ thể làm hiển thị Label vương miện; hiện tài liệu mới chốt Client hiển thị theo thuộc tính BE.
+13. Thứ tự ưu tiên giữa tooltip Gami và bốn tooltip tính năng mới.
+14. Phạm vi thay đổi CMS: field/config mới, migration và màn quản trị liên quan; chưa có source đủ để kết luận có hay không điều chỉnh CMS.
