@@ -5,9 +5,9 @@
 > Feature: Gesture Video Player
 > Audience: Product, BA, Designer, FE, QA
 > Status: Review draft — có các mục cần Product xác nhận
-> Source: `Gesture_Video_Player.pdf`, bản đặc tả v0.2 và các quyết định trao đổi sau v0.2
+> Source: `Gesture_Video_Player.pdf`, bản đặc tả v0.2, các quyết định trao đổi sau v0.2 và Q&A QC ngày 06–13/11
 > Writing style: Caveman Vietnam — ít chữ, dễ đọc, đúng ý, không low-level
-> Last updated: 2026-11-13
+> Last updated: 2026-12-11
 
 ---
 
@@ -16,7 +16,7 @@
 Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên **Full Player** để user điều khiển video nhanh hơn.
 
 - Áp dụng chung cho: **VOD, Live Channel, Event, Timeshift (TS), Playlist**.
-- Tua và tăng tốc chỉ hoạt động với loại nội dung được hỗ trợ; **Live Channel không hỗ trợ tua hoặc tăng tốc**.
+- Tua và tăng tốc chỉ hoạt động với loại nội dung được hỗ trợ; **Live Channel và Event không hỗ trợ tua hoặc tăng tốc**.
 - Không ghi đè gesture hệ thống.
 - Không làm custom volume hoặc brightness; dùng điều khiển hệ thống.
 - Lần đầu mở Full Player đủ điều kiện, hệ thống hiển thị onboarding 4 bước để giới thiệu Zoom, di chuyển phụ đề, phát nhanh 2x và tua bằng double-tap.
@@ -35,6 +35,7 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 | v0.6 | 2026-10-14 | Product / Dylan | Bổ sung onboarding cử chỉ lần đầu gồm 4 bước, trạng thái đã xem lưu theo lần cài đặt ứng dụng, use case/surface/analytics/QA; bổ sung vuốt lên để đưa phụ đề rời tới vị trí an toàn cao hơn. | Dang Duong |
 | v0.7 | 2026-10-14 | Product / Dylan | Viết lại Business Rule và Use Case onboarding bằng ngôn ngữ dễ hiểu; dùng key cố định và bỏ cơ chế tự hiển thị lại theo version. | Dang Duong |
 | v0.8 | 2026-11-13 | Product / BA | Bỏ control căn chỉnh Fit/Fill; bổ sung gesture Mini View vuốt xuống về Detail và Detail vuốt lên mở Full Player; sắp xếp lại nhóm UC chuyển surface. Không cập nhật logic danh sách kênh. | Dang Duong |
+| v0.9 | 2026-12-11 | Product / BA | Đồng bộ Q&A QC: khóa toàn bộ gesture khi Lock Screen; Event không tua/2x; long-press 450 ms; onboarding chỉ cho VOD/TS/Playlist; bổ sung các Open Decision còn mâu thuẫn hoặc chưa có phản hồi chính thức. | Pending |
 
 ---
 
@@ -64,8 +65,8 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 |---|---|---|
 | VOD | In scope | Cho tua và long-press 2x nếu nội dung/player cho phép. |
 | Live Channel | In scope | Cho vuốt ngang đổi kênh; **không hỗ trợ tua hoặc long-press 2x**. |
-| Event | In scope | Không áp dụng vuốt ngang đổi kênh; tua/2x phụ thuộc khả năng và quyền của nội dung. |
-| Timeshift (TS) | In scope | Tua/2x chỉ trong vùng TS hợp lệ; đến live edge dừng 2x và phát 1x. |
+| Event | In scope | Không vuốt ngang đổi nội dung; **không hỗ trợ tua hoặc long-press 2x**, kể cả Event có setup timeshift. |
+| Timeshift (TS) | In scope | Tua/2x trong vùng TS hợp lệ; biên tiến tới Live đang chờ Product chốt tại OD-002. |
 | Playlist | In scope | Có control chuyển mục/tập tiếp theo; tua/2x phụ thuộc nội dung hiện tại. |
 
 ### 3.4 User scope
@@ -90,7 +91,7 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 - Vuốt ngang đổi kênh chỉ trên Live Channel.
 - Control chuyển tập/mục tiếp theo.
 - Pinch để Zoom tùy chỉnh; không hiển thị control căn chỉnh Fit/Fill hoặc action “Về vừa khung”.
-- Onboarding cử chỉ 4 bước trong lần đầu mở Full Player đủ điều kiện.
+- Onboarding cử chỉ 4 bước trong lần đầu mở Full Player đủ điều kiện của VOD, Timeshift hoặc Playlist.
 - Vuốt lên trên vùng video/player khi có phụ đề rời để đưa phụ đề tới vị trí an toàn cao hơn khi bị che khuất.
 
 ### 3.6 Out of scope
@@ -142,13 +143,15 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 ### 6.1 Global gesture rules — Đã chốt
 
 1. Gesture playback chỉ áp dụng trên **Full Player**. Gesture chuyển surface áp dụng thêm tại Mini View và Player trong Detail theo mục 6.7.
-2. Tua và tăng tốc chỉ chạy với loại nội dung được hỗ trợ; **Live Channel không hỗ trợ tua hoặc tăng tốc**.
-3. Không ghi đè gesture điều hướng hoặc gesture hệ thống.
-4. Vùng control, progress bar và vùng gesture hệ thống không được coi là vùng gesture video tương ứng.
-5. Không custom volume và brightness; user dùng điều khiển hệ thống.
-6. Khi một gesture đã được nhận, hệ thống không đồng thời thực hiện gesture có ý nghĩa khác trong cùng chuỗi chạm.
-7. Tap video chỉ hiện/ẩn control khi chuỗi chạm không được nhận là double-tap, long-press, pinch hoặc swipe hợp lệ.
-8. Nút tập/mục tiếp theo là control, không phải gesture mới.
+2. Tua và tăng tốc chỉ chạy với loại nội dung được hỗ trợ; **Live Channel và Event không hỗ trợ tua hoặc tăng tốc**.
+3. Khi **Lock Screen** đang bật, chặn toàn bộ thao tác `SURF-01` đến `SURF-08`: tap control, double-tap tua, seek progress bar, long-press 2x, zoom, pan, chuyển Mini View và đổi Live Channel. Chỉ flow mở khóa hiện hành được nhận.
+4. Không ghi đè gesture điều hướng hoặc gesture hệ thống.
+5. Vùng Dynamic Island, status bar, system navigation và các vùng do OS sở hữu được OS xử lý; không thuộc gesture layer của Player.
+6. Vùng control, progress bar và vùng gesture hệ thống không được coi là vùng gesture video tương ứng. Nếu thao tác bắt đầu trên button/control, ưu tiên flow của control đó.
+7. Không custom volume và brightness; user dùng điều khiển hệ thống.
+8. Khi một gesture đã được nhận, hệ thống không đồng thời thực hiện gesture có ý nghĩa khác trong cùng chuỗi chạm.
+9. Tap video chỉ hiện/ẩn control khi chuỗi chạm không được nhận là double-tap, long-press, pinch hoặc swipe hợp lệ.
+10. Nút tập/mục tiếp theo là control, không phải gesture mới.
 
 ### 6.2 Tap video — Đã chốt
 
@@ -158,7 +161,7 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 
 ### 6.3 Double-tap tua 10 giây — Đã chốt
 
-1. Chỉ áp dụng trên Full Player, với nội dung cho phép tua; **không áp dụng cho Live Channel**.
+1. Chỉ áp dụng trên Full Player, với nội dung cho phép tua; **không áp dụng cho Live Channel hoặc Event**, kể cả Event có setup timeshift.
 2. Nửa trái video dùng để tua lùi; nửa phải dùng để tua tiến.
 3. Double-tap trái: lùi tối đa 10 giây.
 4. Double-tap phải: tiến tối đa 10 giây.
@@ -171,26 +174,29 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 11. Tua giữ nguyên trạng thái play/pause trước thao tác.
 12. Double-tap tua chỉ được nhận khi user chạm trực tiếp vào vùng hình video. Nếu user chạm vào nút điều khiển, progress bar hoặc vùng điều hướng hệ thống, hệ thống xử lý theo chức năng của vùng đó và không thực hiện tua.
 
-### 6.4 Seek bằng progress bar — Đã chốt
+### 6.4 Seek bằng progress bar — Đã chốt một phần
 
-1. User có thể kéo progress bar để seek khi nội dung cho phép; **Live Channel không hỗ trợ seek**.
+1. User có thể **kéo thumb** trên progress bar để seek khi nội dung cho phép; **Live Channel và Event không hỗ trợ seek**.
 2. Trong lúc kéo, hệ thống hiển thị thời gian đích.
 3. Hiển thị thumbnail nếu nguồn/player hiện tại có thumbnail.
 4. Mốc đích phải được giới hạn trong vùng seek hợp lệ.
 5. Seek không tự thay đổi trạng thái play/pause nếu không có rule riêng của player.
+6. Tap trực tiếp vào một vị trí trên progress bar để nhảy tới mốc đó đang mâu thuẫn giữa PTSP, iOS và Figma; không coi là requirement đã chốt, xem `OD-001`.
 
 ### 6.5 Long-press phát 2x tạm thời — Đã chốt
 
 1. Long-press trực tiếp trên vùng hình video để phát 2x tạm thời.
-2. Chỉ áp dụng với nội dung hỗ trợ tăng tốc; **không áp dụng cho Live Channel**.
-3. Trong lúc user còn giữ tay, player tiếp tục phát 2x.
-4. Khi user thả tay, player trở về tốc độ phát bình thường **1x**.
-5. 2x chỉ duy trì trong lúc user giữ tay.
-6. Sau khi user thả tay, hệ thống không tiếp tục duy trì 2x.
+2. Ngưỡng nhận diện long-press là **450 ms**.
+3. Chỉ áp dụng với nội dung hỗ trợ tăng tốc; **không áp dụng cho Live Channel hoặc Event**, kể cả Event có setup timeshift.
+4. Trong lúc user còn giữ tay, player tiếp tục phát 2x.
+5. Khi user thả tay, player trở về tốc độ phát bình thường **1x**.
+6. 2x chỉ duy trì trong lúc user giữ tay; không tiếp tục duy trì sau khi thả.
 7. Khi player đang pause, long-press không kích hoạt 2x.
 8. Nếu hệ thống ngắt chuỗi chạm, player dừng 2x và trở về 1x.
 9. Nếu buffering xảy ra trong lúc user đang giữ, khi playback tiếp tục thì tốc độ tuân theo trạng thái giữ tay hiện tại; khi user đã thả tay thì phát 1x.
 10. Feedback trong lúc giữ dùng nhãn **“Tốc độ 2x”** và tránh che phụ đề.
+11. Phạm vi cụ thể và phân vùng trái/phải nhận long-press phải theo Figma; Q&A chưa cung cấp mô tả đủ để triển khai, xem `OD-003`.
+12. Hành vi long-press khi đang Custom Zoom chưa được Product chốt rõ, xem `OD-004`.
 
 ### 6.6 Pinch Zoom và Pan — Đã chốt
 
@@ -234,7 +240,9 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 2. Không áp dụng cho Event.
 3. Khi video lớn hơn Fit, kéo một ngón ưu tiên pan; không đổi kênh.
 4. Khi trở về Fit, vuốt ngang đổi kênh hoạt động lại.
-5. Việc xác định kênh trước/sau đi theo danh sách kênh hiện tại của player.
+5. Việc xác định kênh trước/sau đi theo danh sách Live Channel hiện tại của player; không đi vào block Event/Chương trình nổi bật.
+6. Nếu hướng vuốt không có kênh trước/sau hợp lệ, giữ kênh hiện tại và không hiển thị như đã đổi kênh. Rule wrap-around tại kênh đầu/cuối vẫn cần Product xác nhận tại `OD-006`.
+7. Khi quay lại màn hình danh sách, rule chọn group nếu một kênh thuộc nhiều group chưa được chốt, xem `OD-007`.
 
 ### 6.9 Thứ tự ưu tiên gesture — Đã chốt
 
@@ -245,7 +253,7 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 5. Vuốt dọc lên khi có phụ đề rời đang hiển thị → Đưa phụ đề tới vị trí an toàn cao hơn.
 6. Một ngón khi video lớn hơn Fit và thao tác không được nhận là vuốt phụ đề → Pan vùng hình.
 7. Long-press đã được nhận → Phát 2x tạm thời trong lúc giữ.
-8. Double-tap trái/phải → Tua nếu nội dung không phải Live Channel và cho phép tua.
+8. Double-tap trái/phải → Tua nếu nội dung không phải Live Channel hoặc Event và cho phép tua.
 9. Swipe ngang/dọc tại trạng thái zoom mặc định trên Full Player → Đổi Live Channel hoặc chuyển Mini View.
 10. Vuốt xuống tại Mini View → Về Detail; vuốt lên trong vùng Player tại Detail → Mở Full Player.
 11. Tap → Hiện/ẩn control khi chuỗi chạm không được nhận là gesture khác.
@@ -269,8 +277,8 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 
 ### 6.11 Onboarding hướng dẫn cử chỉ lần đầu — Đã chốt
 
-1. Onboarding chỉ hiển thị trên **Full Player của iOS và Android**.
-2. Onboarding xuất hiện ở lần đầu người dùng mở nội dung có hỗ trợ đầy đủ các cử chỉ được hướng dẫn. Nếu nội dung hiện tại không hỗ trợ, hệ thống chờ đến lần mở nội dung phù hợp tiếp theo.
+1. Onboarding chỉ hiển thị trên **Full Player của iOS và Android** cho **VOD, Timeshift hoặc Playlist**; không hiển thị trên Live Channel hoặc Event.
+2. Onboarding xuất hiện ở lần đầu người dùng mở VOD, Timeshift hoặc Playlist có hỗ trợ đầy đủ các cử chỉ được hướng dẫn. Nếu nội dung hiện tại không hỗ trợ, hệ thống chờ đến lần mở nội dung phù hợp tiếp theo.
 3. Onboarding gồm **4 bước** theo đúng thứ tự tại `SURF-002`.
 4. Người dùng **chạm một lần** để chuyển sang bước tiếp theo. Chạm ở bước cuối sẽ đóng onboarding.
 5. Trong lúc onboarding hiển thị, double-tap, chạm giữ, thu phóng hoặc vuốt sẽ không tác động đến video và không làm chuyển bước.
@@ -278,7 +286,12 @@ Gesture Video Player bổ sung thao tác chạm, vuốt, giữ và pinch trên *
 7. Nếu người dùng thoát Player, ứng dụng bị đóng hoặc video gặp lỗi trước khi hoàn tất, hệ thống không lưu trạng thái. Lần sau onboarding bắt đầu lại từ bước đầu.
 8. Trạng thái đã xem được lưu theo lần cài đặt ứng dụng. Đổi profile hoặc đăng xuất không làm onboarding hiển thị lại; cài lại ứng dụng hoặc xóa dữ liệu ứng dụng sẽ hiển thị lại.
 9. Nếu không lưu được trạng thái, người dùng vẫn xem video bình thường và onboarding không được hiển thị lặp trong cùng phiên xem.
-10. Mỗi bước hiển thị tiến trình từ `1/4` đến `4/4`, hỗ trợ trình đọc màn hình và sử dụng đúng nội dung Product đã chốt tại `SURF-002`.
+10. Không giới hạn số lần onboarding hiển thị lại nếu các lần trước chưa hoàn tất.
+11. Nếu app chuyển background hoặc thiết bị tắt màn hình nhưng Full Player chưa bị đóng, khi quay lại giữ onboarding ở bước đang hiển thị.
+12. Nếu xoay thiết bị làm thoát Full Player, coi là gián đoạn: không lưu completed; lần đủ điều kiện sau bắt đầu lại từ bước 1.
+13. Text onboarding được hard-code phía client theo nội dung tại `SURF-002`.
+14. Mỗi bước hiển thị tiến trình từ `1/4` đến `4/4`, hỗ trợ trình đọc màn hình và sử dụng đúng nội dung Product đã chốt tại `SURF-002`.
+15. Cách hiển thị lỗi luồng/mất mạng trong lúc onboarding đang mở chưa được chốt, xem `OD-008`.
 
 ---
 
@@ -336,7 +349,7 @@ flowchart LR
 |---|---|
 | Actor | User, hệ thống |
 | Triggers | User double-tap nửa trái hoặc nửa phải video. |
-| Pre-condition | Full Player; nội dung cho phép tua; không phải Live Channel; user double-tap trực tiếp vào vùng hình video. |
+| Pre-condition | Full Player; nội dung cho phép tua; không phải Live Channel hoặc Event; user double-tap trực tiếp vào vùng hình video. |
 | Basic Path | 1. Hệ thống nhận một double-tap độc lập.<br>2. Xác định hướng tua.<br>3. Tính mốc hợp lệ tối đa 10 giây.<br>4. Seek và hiện feedback của lần đó. |
 | Post-condition | Player giữ play/pause trước thao tác; vị trí xem thay đổi trong vùng hợp lệ. |
 | Alternative Path | Nếu còn ít hơn 10 giây tới biên, chỉ tua số giây thực tế còn lại. |
@@ -362,8 +375,9 @@ flowchart LR
 |---|---|
 | Actor | User, hệ thống |
 | Triggers | User kéo progress bar. |
-| Pre-condition | Nội dung/player cho phép seek; không phải Live Channel. |
+| Pre-condition | Nội dung/player cho phép seek; không phải Live Channel hoặc Event. |
 | Basic Path | 1. User kéo thumb.<br>2. Hệ thống hiện thời gian đích và thumbnail nếu có.<br>3. Hệ thống giới hạn mốc hợp lệ.<br>4. User thả tay.<br>5. Player seek. |
+| Open Decision | Tap-jump trên progress bar chưa được coi là luồng chính cho tới khi `OD-001` được chốt. |
 | Post-condition | Player ở mốc mới; play/pause giữ theo trạng thái trước thao tác. |
 | Alternative Path | Nếu không có thumbnail, chỉ hiện thời gian đích. |
 | Exception Handling | Nếu mốc nằm ngoài vùng cho phép, hệ thống chặn tại biên hợp lệ. |
@@ -390,10 +404,10 @@ flowchart LR
 |---|---|
 | Actor | User, hệ thống |
 | Triggers | User long-press vùng video. |
-| Pre-condition | Full Player; player đang phát; nội dung hỗ trợ 2x; không phải Live Channel. |
-| Basic Path | 1. User long-press vùng video.<br>2. Hệ thống phát 2x trong lúc user giữ tay.<br>3. User thả tay.<br>4. Hệ thống trở về 1x. |
+| Pre-condition | Full Player; player đang phát; nội dung hỗ trợ 2x; không phải Live Channel hoặc Event. |
+| Basic Path | 1. User giữ tại vùng long-press hợp lệ đủ 450 ms.<br>2. Hệ thống phát 2x trong lúc user giữ tay.<br>3. User thả tay.<br>4. Hệ thống trở về 1x. |
 | Post-condition | Playback tiếp tục ở tốc độ bình thường 1x. |
-| Alternative Path | Nếu nội dung không hỗ trợ 2x hoặc là Live Channel, hệ thống giữ tốc độ hiện tại. |
+| Alternative Path | Nếu nội dung không hỗ trợ 2x hoặc là Live Channel/Event, hệ thống giữ tốc độ hiện tại và không hiện feedback 2x. |
 | Exception Handling | Nếu chuỗi chạm bị hệ thống ngắt, hủy 2x và trở về 1x. |
 
 ### GVP-US-004 — User thay đổi vùng hiển thị video
@@ -625,8 +639,7 @@ Full Player
 │   └── Swipe Full → Mini / Live Channel switch
 ├── Player controls overlay
 │   ├── Progress bar
-│   ├── Next item control
-│   └── Fit ↔ Fill control / Về vừa khung
+│   └── Next item control
 └── System-owned areas
     ├── System navigation gestures
     ├── System volume
@@ -661,7 +674,7 @@ Full Player
 │                                                  │
 │                  [↙ Vuốt xuống]                  │
 │                                                  │
-│ [Fit ↔ Fill / Về vừa khung] [Next item]          │
+│                    [Next item]                   │
 │ ───────────── Progress bar ─────────────         │
 └──────────────────────────────────────────────────┘
 
@@ -673,9 +686,9 @@ System gesture areas nằm ngoài vùng gesture video ưu tiên.
 | # | Element | States | Format / Copy | Rules / Notes |
 |---:|---|---|---|---|
 | 1 | Tap gesture layer | enabled, blocked | Không có copy | Toggle control khi không bị gesture khác nhận. |
-| 2 | Double-tap feedback | backward, forward, boundary, unavailable | Hướng + số giây thực tế | Mỗi lần độc lập; không cộng dồn; không áp dụng Live Channel. |
-| 3 | Progress preview | dragging, unavailable | Thời gian đích; thumbnail nếu có | Không áp dụng seek trên Live Channel; không bịa thumbnail khi nguồn không hỗ trợ. |
-| 4 | Long-press 2x label | visible while pressing, hidden | `Tốc độ 2x` | Chỉ hiện trong lúc giữ; không che phụ đề. |
+| 2 | Double-tap feedback | backward, forward, boundary, unavailable | Hướng + số giây thực tế | Mỗi lần độc lập; không cộng dồn; không áp dụng Live Channel/Event. |
+| 3 | Progress preview | dragging, unavailable | Thời gian đích; thumbnail nếu có | Không áp dụng seek trên Live Channel/Event; tap-jump chờ `OD-001`; không bịa thumbnail khi nguồn không hỗ trợ. |
+| 4 | Long-press 2x label | visible while pressing, hidden | `Tốc độ 2x` | Kích hoạt sau 450 ms tại vùng hợp lệ; chỉ hiện trong lúc giữ; không che phụ đề; không áp dụng Live Channel/Event. |
 | 5 | Zoom feedback | pinching, hidden | `Zoom {n}x` | Hiện tạm trong lúc pinch; ẩn sau khi kết thúc thao tác. Không có control Fit/Fill hoặc reset riêng. |
 | 8 | Next item control | visible, disabled, hidden | Theo control hiện tại | Không tạo gesture mới. |
 | 9 | Subtitle position gesture | available, unavailable, at_top_boundary | Không có copy bắt buộc | Vuốt lên đưa phụ đề rời tới vị trí an toàn cao hơn; không áp dụng cho phụ đề burn-in. |
@@ -761,8 +774,9 @@ Gesture Onboarding — Step {n}/4
 |---|---|---|
 | Double-tap khi đã ở biên seek | Không hiển thị như tua thành công | Giữ vị trí hiện tại. |
 | Double-tap vượt biên | Hiện số giây thực tế đã tua | Dừng ở mốc đầu/cuối hợp lệ. |
-| Live Channel hoặc nội dung không cho tua | Không hiện feedback thành công | Giữ playback hiện tại; không thực hiện double-tap seek hoặc progress-bar seek. |
-| Long-press trên Live Channel hoặc nội dung không hỗ trợ 2x | Không hiển thị `Tốc độ 2x` | Giữ tốc độ hiện tại. |
+| Live Channel, Event hoặc nội dung không cho tua | Không hiện feedback thành công | Giữ playback hiện tại; không thực hiện double-tap seek hoặc progress-bar seek. |
+| Long-press trên Live Channel, Event hoặc nội dung không hỗ trợ 2x | Không hiển thị `Tốc độ 2x` | Giữ tốc độ hiện tại. |
+| Thao tác gesture khi Lock Screen đang bật | Không hiện feedback gesture thành công | Chặn `SURF-01` đến `SURF-08`; chỉ nhận flow mở khóa hiện hành. |
 | Long-press bị hệ thống ngắt | Không cần báo lỗi | Hủy 2x và trở về 1x. |
 | Zoom đạt mức tối đa | Feedback trực quan tại biên; copy không bắt buộc | Giữ mức 8x, không scale thêm. |
 | Pan tới biên | Không cần báo lỗi | Chặn tại biên; không để lộ vùng trống. |
@@ -816,13 +830,48 @@ Gesture Onboarding — Step {n}/4
 
 ## 12. Open Decisions & Handoff Checklist
 
-### 12.1 Nội dung còn cần bổ sung
+### 12.1 Open Decisions từ Q&A QC
 
-- [x] Đã bổ sung luồng Full Player → Mini View → Detail và Detail → Full Player; không bổ sung logic danh sách kênh trong lần cập nhật này.
+Các mục dưới đây **chưa phải requirement cuối** cho tới khi owner tương ứng xác nhận:
 
-Các quyết định về pinch zoom, pan, feedback zoom, phụ đề, chuyển surface, thứ tự ưu tiên gesture và nhận diện swipe được chốt tại mục 6.6–6.10.
+| ID | Chủ đề | Hiện trạng / mâu thuẫn | Cần chốt bởi |
+|---|---|---|---|
+| OD-001 | Tap-jump progress bar | PTSP trả lời cho phép; iOS chưa hỗ trợ và Figma ghi “Không tap-jump”. Luồng đã chốt hiện chỉ gồm kéo thumb. | Product + Design + iOS/Android |
+| OD-002 | Timeshift long-press tới Live | Q&A ghi theo build hiện tại, mong muốn không tới Live; chưa có quyết định cuối. | Product + Client |
+| OD-003 | Vùng long-press trái/phải | PTSP xác nhận chỉ một số vùng và có phân biệt trái/phải nhưng chưa mô tả; tham chiếu Figma chưa có link/version trong spec. | Product + Design |
+| OD-004 | Long-press khi Custom Zoom | Chưa rõ giữ yên một ngón sẽ kích hoạt 2x hay mọi thao tác một ngón bị Pan ưu tiên. | Product + Client |
+| OD-005 | Zoom bắt đầu từ Fill | PTSP muốn feedback bắt đầu `1x`; Client yêu cầu tách Fill và Custom Zoom để tránh nhập nhằng. Spec v0.8 đã bỏ control Fit/Fill nên cần xác nhận lại scope. | Product + Design + Client |
+| OD-006 | Biên danh sách Live Channel | Chưa chốt có wrap-around hay giữ nguyên tại kênh đầu/cuối. | Product |
+| OD-007 | Selected group sau đổi kênh | Một kênh có thể thuộc nhiều group; chưa chốt group nào được focus khi quay lại danh sách. | Product + Design |
+| OD-008 | Lỗi/mất mạng trong onboarding | Chưa chốt lớp lỗi nằm trên/dưới onboarding và trạng thái hiển thị lại. | Product + Design |
+| OD-009 | Panel trên Full Player | Chưa chốt gesture nào còn hoạt động khi Livechat/Danh sách kênh/Lịch phát sóng đang mở. | Product + Client |
+| OD-010 | Gesture ở player không Fullscreen | Chưa có phản hồi chính thức về việc giữ nguyên các gesture hiện tại ngoài Full Player. | Product + Client |
+| OD-011 | iPad/Tablet orientation | Chưa chốt Detail mở ở portrait hay landscape sau gesture chuyển surface. | Product + Design + Client |
+| OD-012 | Pan direction/touch area | Chưa có mô tả chính thức về hướng pan và vùng bắt đầu ngoài rule không để lộ khoảng trống. | Product + Design |
+| OD-013 | Haptic Fit/Fill | Chưa chốt phản hồi rung trên iOS/Android; spec hiện không coi haptic là requirement. | Product + Design + Client |
+| OD-014 | Event kết thúc khi xem TS | Mong muốn Q&A là hiện backdrop Live khi long-press tới end-time, nhưng chưa chốt chính thức. | Product + Client |
+| OD-015 | Phụ đề Android khi zoom | iOS giữ kích thước; Android hiện zoom theo video; cần align với rule phụ đề rời giữ trong safe area. | Product + Android |
+| OD-016 | Double-tap khi video đang zoom | Figma có minh họa “Cho phép double tap > Fit”, nhưng Q&A chưa có phản hồi chính thức. Cần chốt double-tap tua có hoạt động tại mọi mức Custom Zoom hay chỉ ở trạng thái mặc định. | Product + Design + Client |
 
-### 12.2 Handoff checklist
+Các quyết định đã có phản hồi rõ trong Q&A đã được đồng bộ vào mục 3, 6, 7, 8 và 9: Lock Screen; Event không tua/2x; long-press 450 ms; vùng OS/control được ưu tiên; onboarding VOD/TS/Playlist và các trạng thái gián đoạn đã xác định.
+
+### 12.2 Traceability Q&A QC
+
+| Q&A | Kết quả trong spec v0.9 |
+|---|---|
+| 1, 3, 9 | Content matrix tại 3.3; Event/Live không tua, seek hoặc 2x tại 6.3–6.5. |
+| 2 | Lock Screen chặn `SURF-01`–`SURF-08` tại 6.1 và mục 9. |
+| 4, 43 | Double-tap theo 6.3; phạm vi khi Custom Zoom chờ `OD-016`. |
+| 5, 7, 8, 10, 11 | Các điểm chưa chốt được theo dõi tại `OD-002`–`OD-005` và `OD-014`. |
+| 12–16 | Ngưỡng 450 ms, control/OS priority, danh sách Live Channel và không custom volume/brightness tại 6.1, 6.5, 6.8. |
+| 17–20 | Chuyển surface, nhận diện tap và pan tại 6.6–6.10; chi tiết pan còn tại `OD-012`. |
+| 21–27 | Onboarding VOD/TS/Playlist, hard-coded text, overlay priority và trạng thái gián đoạn tại 6.11, GVP-UC-012, SURF-002; lỗi luồng/mạng tại `OD-008`. |
+| 28–33 | Swipe recognizer, progress bar, feedback/biên zoom và reset khi đổi nội dung tại 6.4, 6.6, 6.10; tap-jump tại `OD-001`. |
+| 34–40 | Các câu hỏi chưa có quyết định được theo dõi tại `OD-007`, `OD-009`–`OD-013`, `OD-015`. |
+| 42 | Icon/control Fit/Fill đã bị loại khỏi scope tại 3.5, 6.6 và SURF-001. |
+| 44–47 | Hướng chuyển surface, biên danh sách kênh, reset zoom và double-tap độc lập tại 6.3, 6.6–6.8; biên kênh tại `OD-006`. |
+
+### 12.3 Handoff checklist
 
 - [x] Gesture playback chỉ áp dụng trên Full Player; Mini View/Detail chỉ nhận gesture chuyển surface đã chốt.
 - [x] Content scope gồm VOD, Live Channel, Event, TS và Playlist.
@@ -833,12 +882,14 @@ Các quyết định về pinch zoom, pan, feedback zoom, phụ đề, chuyển 
 - [x] Pan khi zoom chặn đổi kênh và chuyển Mini View.
 - [x] Bỏ custom volume/brightness.
 - [x] Không ghi đè gesture hệ thống.
-- [x] Live Channel không hỗ trợ tua hoặc tăng tốc.
+- [x] Live Channel và Event không hỗ trợ tua hoặc tăng tốc; Event có setup timeshift cũng không áp dụng tua/2x.
+- [x] Lock Screen chặn toàn bộ thao tác SURF-01 đến SURF-08.
+- [x] Long-press 2x dùng ngưỡng nhận diện 450 ms; vùng trái/phải cụ thể còn chờ OD-003.
 - [x] Zoom tối đa 8x so với Fit; đây là quyết định sản phẩm, không phải chuẩn Apple/Android.
 - [x] Bỏ control căn chỉnh Fit/Fill và action “Về vừa khung”; chỉ dùng pinch zoom và feedback `Zoom {n}x`.
 - [x] Reset zoom về trạng thái mặc định khi đổi nội dung/kênh, chuyển surface hoặc xoay màn hình.
 - [x] Đã chốt điểm neo zoom, behavior phụ đề rời/burn-in, gesture priority và nguyên tắc nhận diện swipe.
-- [x] Onboarding lần đầu gồm 4 bước, nội dung Product đã chốt, key cố định theo lần cài đặt ứng dụng và UC-010.
+- [x] Onboarding lần đầu gồm 4 bước, chỉ áp dụng VOD/Timeshift/Playlist, nội dung Product đã chốt và key cố định theo lần cài đặt ứng dụng.
 - [x] Vuốt lên đưa phụ đề rời tới vị trí an toàn cao hơn; phụ đề burn-in không di chuyển độc lập.
 - [x] iOS và Android triển khai đồng thời.
 - [ ] Designer dựng wireframe/prototype cho Full Player.

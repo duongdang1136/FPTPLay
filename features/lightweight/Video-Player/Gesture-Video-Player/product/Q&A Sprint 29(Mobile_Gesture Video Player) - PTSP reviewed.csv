@@ -1,0 +1,191 @@
+﻿Task,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+STT,Ngày,Module,Sub - Module,Platform,QC,Câu hỏi của QC,Type,Evaluation,Status,PTSP confirm,Client,BE,Note,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+1,6-Nov,Gesture,,Mobile,Trampth2,"Docs đang define chung các thao tác gesture cho tất cả content triển khai.
+Nhưng player của các type content đang khác nhau. 
+=> Cần define rõ những thao tác gesture nào tương ứng với loại content nào?",Update,,Done,Done,,,Spec v0.9: content matrix tại 3.3; rule theo content tại 6.2–6.8.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+2,9-Nov,Gesture,,Mobile,Maintt56,"
+Khi Video Player đang ở chế độ khóa màn hình (Lock Screen), người dùng có thể thực hiện các thao tác và cử chỉ bên dưới hay không?
+SURF-01 — Tap hiện/ẩn control
+SURF-02 — Double-tap tua 10 giây
+SURF-03 — Seek bằng progress bar
+SURF-04 — Long-press phát 2x tạm thời
+SURF-05 — Fit / Fill / Zoom
+SURF-06 — Pan vùng hình khi đang zoom
+SURF-07 — Vuốt xuống chuyển Mini View
+SURF-08 — Vuốt ngang đổi Live Channel
+",Update,,Inprogress,Không thực hiện các thao tác dưới -> upd doc,,,Spec v0.9: Lock Screen chặn SURF-01–SURF-08 tại 6.1 và mục 9.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+3,9-Nov,Gesture,,Mobile,Maintt56,"6.2. Theo loại nội dung
+Các loại nội dung còn lại: tua/2x tuân theo khả năng và quyền của nội dung, player hiện tại.
+
+Đối với nội dung Event áp dụng rule như này lun ạ?",Confirm,,Done,"Tuân theo khả năng, Event không có khả năng tua nên ko áp dụng rule này",,,"Spec v0.9: Event không tua/seek/2x, kể cả Event có timeshift; xem 3.3, 6.3–6.5.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+4,9-Nov,Gesture,Trạng thái hiển thị: Fit và lớn hơn Fit,Mobile,Ngocptn4,"Khi video đang ở trạng thái Fill hoặc Custom Zoom (lớn hơn Fit), user thực hiện Double-tap ở nửa trái/phải màn hình thì player có thực hiện tua tiến/lùi 10 giây không, hay Double-tap chỉ được hỗ trợ khi video ở trạng thái Fit?",Update,,Done,"Xem ở 6.3. Trạng thái hiển thị: Fit và lớn hơn Fit
+",,,Spec v0.9: double-tap tại 6.3; phạm vi khi Custom Zoom chờ OD-016.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+5,9-Nov,Gesture,6.5 Thứ tự ưu tiên gesture,Mobile,Ngocptn4,"Khi video đang ở trạng thái Fill hoặc Custom Zoom, user nhấn giữ một ngón tay trên vùng hình video nhưng không di chuyển, Player có kích hoạt phát 2x không ạ ? Hay mọi thao tác một ngón tay trên trạng thái lớn hơn Fit đều được ưu tiên xử lý theo Pan?",Update,,Not yet,"Xem ở 6.3. Trạng thái hiển thị: Fit và lớn hơn Fit
+QC: Mục 6.3-> b. Custom Zoom, block: Long-Press
+Vậy khi ở Custom Zoom, người dùng nhấn long-press sẽ xử lý như thế nào ạ
+Đề xuất (cần PTSP/Client xác nhận): Khi video lớn hơn Fit, long-press đứng yên tại vùng 2x hợp lệ vẫn kích hoạt 2x sau 450 ms; Pan chỉ được nhận khi ngón tay vượt ngưỡng di chuyển. Không kích hoạt đồng thời Pan và 2x.",,,Spec v0.9: long-press khi Custom Zoom chưa chốt; xem OD-004.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+6,9-Nov,Gesture,SURF-02 — Double-tap tua 10 giây,Mobile,Ngocptn4,"Docs: 
++ Mỗi double-tap là một thao tác độc lập; muốn tua tiếp phải double-tap mới.
++ Không cộng dồn, không nối chuỗi bằng tap đơn, không dùng ngưỡng 0,5 giây.
+=> Vậy Player sẽ sử dụng cơ chế hoặc khoảng thời gian nào để xác định hai lần chạm liên tiếp là Double-tap? ",Update,,Done,"Chỗ này không check được chính xác đâu, em check giúp anh thời gian hệ thống phản hồi nhanh nhanh hơn hiện tại là được.",,,"Spec v0.9: mỗi double-tap độc lập; dùng recognizer nền tảng, không nối chuỗi 0,5 giây; xem 6.3.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+7,10-Nov,Gesture,SURF-05 — Fit / Fill / Zoom,Mobile,Ngocptn4,"Docs: 
++ Zoom tối đa 8x so với Fit.
++ Fill là một preset trong khoảng Fit đến 8x.
+ => Vậy khi user thực hiện Pinch từ trạng thái Fill, mức Zoom hiển thị trên feedback sẽ được tính theo tỷ lệ so với Fit hay tính theo mức Zoom hiện tại của Fill?
+-  Ví dụ, nếu Fill tương đương 1.5x so với Fit thì khi bắt đầu Pinch, feedback sẽ hiển thị 1.5x hay bắt đầu tính từ 1x?",Update,,Inprogress,"Fill là một preset trong khoảng Fit đến 8x => so với Fit. Nếu thực hiện Pinch từ trạng thái Fill, Zoom feedback sẽ hiển thị từ 1x
+Đề xuất (cần PTSP/Design/Client xác nhận): Bỏ khái niệm preset/control Fill khỏi scope. Feedback Zoom luôn biểu thị tỷ lệ so với Fit: Fit = 1x; nếu khung hình hiện tại tương đương 1.5x thì pinch tiếp tục từ 1.5x, không reset về 1x.","Client: Nên tách biệt rõ giữ mode fill với hành vi zoom của custom zoom.
+Vì nếu bắt đầu 1x từ fill thì gây nhập nhằng với 1x từ fit",,Spec v0.9: mâu thuẫn Fill/Custom Zoom được giữ tại OD-005.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+8,10-Nov,Gesture,Long-press,Mobile,Trongvv6,"Long-press được nhận ở toàn bộ vùng player hay chỉ một số vùng nhất định, có phân biệt bên trái/phải không?",Confirm,,Not yet,"Có, chỉ một số vùng nhất định và phân biệt trái phải
+QC: Nhờ PTSP mô tả rõ giúp. ""Một số vùng nhất định"" là những vùng nào? phân biệt trái/ phải như nào?
+Xem figma
+Đề xuất (cần PTSP/Design xác nhận): Long-press 2x chỉ nhận ở vùng video trống bên phải, không nhận trên control/progress bar/vùng hệ thống/vùng phụ đề tương tác. Vùng trái không kích hoạt 2x. Figma cần đánh dấu chính xác hit area và safe area.",,,Spec v0.9: vùng long-press trái/phải chờ Figma/Product chốt tại OD-003.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+9,10-Nov,Gesture,Long-press,Mobile,Trongvv6,"TH đang xem LIVE (Sự kiện có setup time-shift), khi long-press có hiển thị label ""2x >>"" hay không (mặc dù không thể phát 2x) được nữa?",Update,,Not yet,"Sự kiện không khả dụng tua. Nên ko có case này nhé T
+QC: Nhờ PTSP note thông tin này vào docs giúp để phân biệt case xem LIVE có setup time-shift và không setup time-shift",,,"Spec v0.9: Event có timeshift vẫn không long-press 2x; xem 3.3, 6.5 và mục 9.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+10,10-Nov,Gesture,Long-press,Mobile,Trongvv6,TH đang xem Timeshift ->  long-press có tua đến LIVE được không?,Update,,Not yet,"Theo hiện trạng build.
+Mong muốn Không tua đến Live
+QC: 
+ - Nhờ PTSP thống nhất hướng xử lý để tránh các platform xử lý khác nhau. 
+ - Nhờ PTSP update docs sau khi chốt hướng xử lý
+Đề xuất (cần PTSP/Client xác nhận): Timeshift long-press 2x chỉ chạy tới live edge; chạm live edge thì tự dừng 2x, chuyển về 1x và tiếp tục phát Live. Không được vượt live edge.",,,Spec v0.9: biên Timeshift tới Live chưa chốt; xem OD-002.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+11,10-Nov,Gesture,Long-press,Mobile,Trongvv6,"Đối với sự kiện đã kết thúc:
+- TH user đang xem Time-shift -> long-press đến end-time: Lúc này sẽ hiển thị backdrop Time-shift hay backdrop LIVE",Update,,Not yet,"Theo hiện trạng build.
+Mong muốn show BD Live
+QC: 
+ - Nhờ PTSP thống nhất hướng xử lý để tránh các platform xử lý khác nhau. 
+ - Nhờ PTSP update docs sau khi chốt hướng xử lý
+Đề xuất (cần PTSP/Client xác nhận): Với Event đã kết thúc, long-press tới end-time thì dừng 2x, trở về 1x và hiển thị backdrop Ended/Live hiện hành theo trạng thái nội dung; không tiếp tục phát vượt end-time.",,,Spec v0.9: backdrop Event kết thúc khi xem TS chưa chốt; xem OD-014.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+12,10-Nov,Gesture,Long-press,Mobile,Trongvv6,"1. Thời gian nhấn giữ tối thiểu để kích hoạt phát 2x là bao lâu?
+2. Sau khi hết tốc độ 2x sẽ về lại tốc độ mặc định hay tốc độ trước đó?",Update,,Inprogress,"Ngưỡng nhận diện Long-Press (Phát 2x): 450 ms
+upd doc",,,"Spec v0.9: ngưỡng long-press 450 ms, thả về 1x; xem 6.5 và GVP-UC-004.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+13,10-Nov,Gesture,,Mobile,Trongvv6,"1. Các gesture điều chỉnh âm lượng/ độ sáng màn hình hiện tại trên Fullscreen có tiếp tục được giữ lại không?
+- Vuốt lên/xuống bên phải: tăng/giảm âm lượng.
+- Vuốt lên/xuống bên trái: tăng/giảm độ sáng màn hình.
+2. . Nếu vẫn giữ các gesture điều chỉnh âm lượng/ độ sáng ở trên, khi user thực hiện thao tác vuốt xuống để chuyển sang Mini View theo docs define thì sẽ xử lý như thế nào?
+- Vuốt xuống ở toàn bộ vùng video hay chỉ một khu vực nhất định?
+- Có phân biệt vùng trái/phải để tránh xung đột với gesture điều chỉnh âm lượng và độ sáng không?",Update,,Inprogress,Check mô tả: Không custom volume và brightness; user dùng điều khiển hệ thống.,,,Spec v0.9: không custom volume/brightness; xem 6.1 và SURF-001.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+14,11-Nov,Gesture,Double click,Mobile,Trampth2,"Đối với những thao tác double click khi thao tác ở các vùng có các button như (play/ pause/ tua/ report, cast.. ) sẽ hành xử như thế nào?",Update,,Done,Ưu tiên đi flow các button,,,Spec v0.9: thao tác bắt đầu trên button/control ưu tiên flow của control; xem 6.1.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,11-Nov,Gesture,UC_08,Mobile,Trampth2,"Docs mục 5. Tổng quan Use case
+UC_08 : ""Player chuyển kênh theo hướng vuốt""
+Q&A: Tab Danh sách kênh chia ra nhiều block Kênh gợi ý, Chương trình nổi bật , Kênh cơ bản  ...
+Nếu không chuyển qua event thì khi chuyển đến kênh cuối cùng => block kế tiếp là Chương trình nổi bật sẽ hành xử như thế nào",Update,,Not yet,"enabled: chuyển sang kênh trước/sau theo danh sách kênh hiện tại của player.
+blocked: không đổi nội dung, không báo đổi kênh.
+Xem tại SURF-08 — Vuốt ngang đổi Live Channel
+QC: Update docs rõ flow trao đổi với Client & BE giúp em",,,"Spec v0.9: chỉ duyệt Live Channel hiện tại, không đi vào block Event/Chương trình; xem 6.8.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+16,11-Nov,Gesture,Touch area,Mobile,Trampth2,Vùng chạm vùng thao tác có bao gồm dynamic islands/ thanh status bar ... ở các device không?,Update,,Inprogress,Ưu tiên đi flow dynamic islands/ thanh status bar (app khác đang mở) của device - OS handle,,,Spec v0.9: Dynamic Island/status bar/system navigation do OS xử lý; xem 6.1.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+17,11-Nov,Gesture,SURF-07,Mobile,Trampth2,"Khi thao tác vuốt ở player fullscreen => Để chuyển mode mini-view
+=> Vậy khi chuyển mini-view, các page sẽ hiển thị như thế nào?
+Hiện tại đang không có thao tác chuyển mini-view ở player fullscreen",Update,,Not yet,"Mong muốn theo hiện trạng build khi vuốt xuống từ detail.
+QC: Chưa rõ câu trả lời của PROD",,,Spec v0.9: Full Player → Mini View giữ content/playback state; xem 6.7.1 và GVP-UC-007.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+18,11-Nov,Gesture,Double click,Mobile,Trampth2,"Docs mục 6.5
+""7.  Tap → Hiện/ẩn control, khi chuỗi chạm không được nhận là gesture khác.""
+Q&A: Vậy khi thao tác double tap sẽ ghi nhận như thế nào 
+Tap đầu tiên sẽ là ẩn hiện control hay sao?",Update,,Inprogress,"Debounce time nhận diện Single Tap: 100 ms
+Debounce time nhận diện Double Tap: 280 ms
+=> Chỗ này không check được chính xác đâu, em check giúp anh thời gian hệ thống phản hồi ổn ổn trong khoảng 100s, 280s là được.",,,"Spec v0.9: tap chỉ chạy sau khi chuỗi chạm không được nhận là gesture khác; xem 6.1, 6.2, 6.9.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+19,11-Nov,Gesture,Căn chỉnh màn hình,Mobile,Trampth2,"UC-05: Thay đổi chế độ hiển thị video
+Khi thao tác chế độ hiển thị các option ở Căn chỉnh màn hình sẽ ghi nhận option nào?",Update,,Not yet,"Căn chỉnh màn hình sẽ ghi nhận option mà gesture đang hiển thị
+upd doc",,,"Spec v0.9: control Fit/Fill đã bỏ khỏi scope; xem 3.5, 6.6 và SURF-001.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+20,11-Nov,Gesture,Pan,Mobile,Trampth2,"1. Docs mô tả: ""Pan: Kéo một ngón tay để di chuyển vùng hình khi video lớn hơn Fit.""
+Chưa clear ý này, chưa rõ behavior của thao tác ""Pan""  nhờ prod mô tả rõ hơn
+2. Docs mục 6.3 mô tả:
+""Khi video lớn hơn Fit (Fill hoặc Custom Zoom): một ngón là pan; không đổi kênh, không chuyển Mini View."" 
+=> Chưa clear ý này",Update,,Inprogress,"Fill hoặc Custom Zoom trạng thái: Active Pan: Kéo một ngón tay để di chuyển vùng hình
+Khi đang fill hoặc custom: Không đổi kênh, không chuyển Mini View.","IOS:
+1. đang ở trạng thái zoom/fill và kéo ngón tay  đến đâu thì vùng hình ảnh ở đó tự động trở thành tâm màn hình
+2. đang ở trạng thái zoom/fill thì không cho phép chuyển detail, quay mini, trạng thái fit cho phép",,Spec v0.9: pan khi Custom Zoom chặn đổi kênh/Mini View; chi tiết hướng/vùng chờ OD-012.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+21,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,Onboarding hiển thị ở type content nào?,Update,,Not yet,"VOD/ Timeshift/ Playlist
+QC: Update Docs giúp e",,,Spec v0.9: onboarding chỉ cho VOD/Timeshift/Playlist; xem 6.11.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+22,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,"Trường hợp đang hiển thị màn hình Onboarding => Mất mạng/ lỗi luồng 
+=> Có hiển thị lại màn hình Onboarding không? Hiện popup thông báo phía trên hay dưới Onboarding",Update,,Not yet,"Bổ sung sau
+Đề xuất (cần PTSP/Design xác nhận): Khi onboarding đang mở mà mất mạng/lỗi phát, onboarding đóng và lớp lỗi Player hiển thị ở trên cùng. Không đánh dấu hoàn tất; sau khi Retry thành công hoặc lần sau vào Full Player đủ điều kiện, onboarding bắt đầu lại từ bước 1.",,,Spec v0.9: lỗi luồng/mất mạng trong onboarding chưa chốt; xem OD-008.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+23,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,Các thông tin/ text hiển thị ở Onboarding là hard hay động,Update,,Done,client hard,,,Spec v0.9: text onboarding hard-code phía client; xem 6.11 và SURF-002.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+24,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,Trường hợp đang  hiển thị Onboarding thao tác tap thì có hiện player control không?,Update,,Inprogress,"tap sẽ đi bước onboarding tiếp theo
+QC: Update docs giúp e",,,"Spec v0.9: tap overlay chuyển bước, không truyền xuống Player; xem 6.11 và SURF-002.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+25,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,"Docs mục 6.8
+""Nếu người dùng thoát Player hoặc ứng dụng bị đóng trước khi hoàn tất, hệ thống không lưu trạng thái. Lần sau onboarding sẽ bắt đầu lại từ bước đầu.""
+=> Có giới hạn số lần hiển thị lại onboarding hay không?",Update,,Done,Không,,,Spec v0.9: không giới hạn số lần hiện lại nếu chưa hoàn tất; xem 6.11.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+26,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,"Trường hợp đang hiển thị màn hình Onboarding => User thao tác ẩn app/ tắt màn hình
+=> Có giữ nguyên màn hình Onboarding không?
+=> Nếu có hiển thị lại thì sẽ hiển thị ở bước 1 hay bước trước đó",Update,,Done,Mong muốn giữ nguyên màn hình Onboarding ở bước đang hiển thị,,,Spec v0.9: background/tắt màn hình giữ bước onboarding hiện tại; xem 6.11.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27,11-Nov,Gesture,Onboarding ,Mobile,Trampth2,Trường hợp đang hiển thị Onboarding => Xoay device về mode Not Fullscreen => Onboarding sẽ hiển thị/ hành xử như thế nào,Update,,Inprogress,"Thuộc case thoát player fullscreen
+Hệ thống không lưu trạng thái. Lần sau onboarding sẽ bắt đầu lại từ bước đầu.
+QC: Update docs giúp e",,,"Spec v0.9: xoay thoát Full Player là gián đoạn, lần sau bắt đầu bước 1; xem 6.11.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+28,11-Nov,Gesture,,Mobile,Trampth2,"Docs mục 6.6:
+""Dev được tinh chỉnh ngưỡng theo nền tảng, nhưng không được làm đổi rule về vùng bắt đầu, hướng chủ đạo, trạng thái Fit và thứ tự ưu tiên (6.5).""
+=> Chưa clear ý này, sẽ tinh chỉnh những gì ??",Update,,Not yet,"Chỗ này check theo hiện trạng giúp a
+- Vuốt chéo: theo hiện trạng build
+- Vuốt ngang: chuyển kênh
+- Vuốt lên: không có hiện trạng
+=> Figma bổ sung vùng bắt đầu cho dev & qc",,,Spec v0.9: nhận diện swipe tại 6.10; vùng/hướng Pan còn chờ OD-012.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+29,11-Nov,Gesture,Process bar,Mobile,Trongvv6,"Trường hợp user nhấn chọn một vị trí bất kỳ trên process bar, có play được nội dung tại vị trí đã chọn hay không?
+Hiện trạng:
+  + Android: Đã xử lý, cho phép chọn điểm bất kỳ trên process bar để play
+  + iOS: Chưa xử lý, không thể chọn điểm bất kỳ trên process bar",Confirm,,Inprogress,"Có
+Đề xuất (cần PTSP/Client xác nhận): Không hỗ trợ tap-jump trên progress bar trong scope này; chỉ seek bằng kéo thumb để đồng nhất iOS/Android và Figma. Nếu Product muốn tap-jump, tách requirement và cập nhật đồng thời hai platform.","IOS: Chưa hỗ trợ chạm điểm bất kỳ để seek, chỉ kéo thumb. Figma ghi ""Không tap-jump"", mâu thuẫn với ""Có"" → cần chốt.
+
+- rủi ro progressbar nhảy qua lại giữa vị trí cũ/mới.
+- trải nghiệm xem người dùng bị mất mạch lạc khi vô tình chạm vào progressbar.
+- hướng user seek đến vị trí mong muốn được thể hiện qua thời gian và thumbnal ko phải vị trí vô định.",,Spec v0.9: luồng chốt hiện chỉ kéo thumb; tap-jump mâu thuẫn và chờ OD-001.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+30,11-Nov,Gesture,SURF-05 — Fit / Fill / Zoom,Mobile,Trampth2,"Khi thao tác zoom UI có hiển thị text ""8x.."" không?",Update,,Inprogress,"có
+QC: Khi thao tác Pan có hiển thị không?",,,Spec v0.9: feedback Zoom {n}x chỉ hiện khi pinch; Pan không có copy bắt buộc; xem 6.6/SURF-001.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+31,11-Nov,Gesture,SURF-05 — Fit / Fill / Zoom,Mobile,Trampth2,"Docs define: ""mức zoom liên tục trong khoảng Fit đến 8x.""
+=> Vậy tức là sẽ có các mức 2x 3x ... đúng không?",Confirm,,Inprogress,"đúng
+",,,Spec v0.9: zoom liên tục đến tối đa 8x; xem 6.6.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+32,11-Nov,Gesture,SURF-05 — Fit / Fill / Zoom,Mobile,Trampth2,"Docs define: ""Thả tay: giữ mức zoom hợp lệ.""
+=> Mức zoom hợp lệ được định nghĩa là như thế nào?",Update,,Inprogress,Đúng tỉ lệ 1x -> 8x,,,"Spec v0.9: mức hợp lệ từ trạng thái mặc định đến 8x, chặn tại biên; xem 6.6.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+33,11-Nov,Gesture,,Mobile,Trampth2,Chuyển qua các nội dung khác có giữ nguyên trạng thái của các gesture  không?,Update,,Inprogress,Không,,,Spec v0.9: reset zoom khi đổi video/tập/kênh hoặc chuyển surface; xem 6.6.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+34,12-Nov,Gesture,Zoom,Mobile,Trampth2,"Khi zoom đang define sẽ giữ nguyên kích thước phụ đề
+Hiện tại iOS giữ nguyên
+Android: Phụ đề sẽ zoom theo thao tác
+=> Prod check lại giúp e",Update,,Inprogress,Đề xuất (cần PTSP/Android xác nhận): Phụ đề rời giữ nguyên kích thước và vị trí trong safe area khi zoom trên cả iOS/Android; chỉ hình video zoom/pan. Phụ đề burn-in thuộc video nên zoom theo hình.,,,Spec v0.9: khác biệt phụ đề Android khi zoom chưa chốt; xem OD-015.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+35,12-Nov,Gesture,,Mobile,Trampth2,"Trường hợp đang mở player fullscreen => Chọn button Livechat/ Danh sách kênh/ Lịch phát sóng...
+=> Có cho thao tác gesture khi đang mở Livechat/ Danh sách kênh/ Lịch phát sóng .... không?",Update,,Inprogress,"Đề xuất (cần PTSP/Client xác nhận): Khi panel Livechat/Danh sách kênh/Lịch phát sóng mở, panel nhận gesture trước; khóa gesture playback và chuyển surface phía sau. Đóng panel xong mới khôi phục gesture Player.",,,Spec v0.9: gesture khi panel Livechat/Danh sách kênh/Lịch phát sóng mở chưa chốt; xem OD-009.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+36,13-Nov,Gesture,,Mobile,Trampth2,Các Gesture hiện tại đang có ở player Not fullscreen vẫn giữ nguyên đúng không?,Confirm,,Inprogress,Đề xuất (cần PTSP/Client xác nhận): Không bổ sung gesture mới cho Player không Fullscreen. Các interaction hiện hành ngoài Full Player được giữ nguyên nếu không xung đột; gesture playback của feature này chỉ áp dụng trên Full Player.,,,Spec v0.9: gesture ngoài Full Player chưa có phản hồi chính thức; xem OD-010.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+37,13-Nov,Gesture,,Mobile,Trampth2,"Docs mục Surf-08
+""Khi swipe kênh → Nếu Back về màn hình trước đó, selected đúng chip list đang chứa kênh đang phát""
+Tức là sẽ focus vào group chứa kênh đúng không? => Trường hợp kênh đang hiện ở nhiều group khác nha, focus vào group nào?",Update,,Inprogress,"Đề xuất (cần PTSP/Design xác nhận): Khi kênh thuộc nhiều group, Back focus group mà user đã dùng để mở Player gần nhất. Nếu không có source group hợp lệ thì chọn group đầu tiên theo thứ tự API có chứa kênh; không đổi kênh đang phát.",,,Spec v0.9: selected group khi kênh thuộc nhiều group chưa chốt; xem OD-007.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+38,13-Nov,Gesture,Chuyển detail,Mobile,Trampth2,Đối với ipad/ tablet đang ở mode Landscape/ portrait khi thao tác vuốt chuyển detail =>Sẽ hiển thị detail ở mode nào?,Update,,Inprogress,"Đề xuất (cần PTSP/Design/Client xác nhận): Vuốt từ Full Player về Detail thì Detail dùng orientation được hỗ trợ theo device: iPhone về portrait; iPad/Tablet giữ orientation hiện tại nếu Detail có layout tương ứng, nếu không thì về portrait. Figma cần đủ hai orientation Tablet.",,,Spec v0.9: orientation Detail trên iPad/Tablet chưa chốt; xem OD-011.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+39,13-Nov,Gesture,Pan,Mobile,Trampth2,"1. Thao tác pan có thể thực hiện pan theo hướng nào?
+2. Vùng thao tác của gesture Pan như thế nào?",Update,,Inprogress,"Đề xuất (cần PTSP/Design xác nhận): Pan hỗ trợ mọi hướng trong vùng video khi zoom > Fit. Gesture phải bắt đầu trên vùng video trống, không trên control/progress bar/vùng hệ thống; giới hạn offset để không lộ khoảng trống.",,,Spec v0.9: hướng và vùng Pan chưa chốt; xem OD-012.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+40,13-Nov,Gesture,Phản hồi rung,Mobile,Trampth2,"Docs: ""Phản hồi rung khi thực hiện Pinch từ Fit/ Custom zoom sang Fill""
+Apply cho cả iOS và Android đúng k?",Confirm,,Inprogress,"Đề xuất (cần PTSP/Client xác nhận): Không coi haptic là requirement bắt buộc trong scope hiện tại. Nếu áp dụng, dùng phản hồi nhẹ tại mốc Fit/biên zoom trên cả iOS và Android khi thiết bị hỗ trợ; không rung liên tục trong lúc pinch.",,,Spec v0.9: haptic trên iOS/Android chưa chốt; xem OD-013.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+42,13-Nov,Gesture,Fit/ Fill/ Zoom,Mobile,Trampth2,"Docs Surf-05:
+"" Không hiển thị Icon Fit trong playback controls""
+Icon Fit/ Icon Fill là icon nào?",Update,,Inprogress,,,,"Spec v0.9: icon/control Fit/Fill đã loại khỏi scope; xem 3.5, 6.6 và SURF-001.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+43,13-Nov,Gesture,,Mobile,Trampth2,"UI Figma có vẽ trường hợp ""Cho phép double tap > Fit""
+=> Docs chưa mô tả phần này",Update,,Inprogress,Đề xuất (cần PTSP/Design/Client xác nhận): Double-tap tua 10 giây vẫn hoạt động khi video đang Custom Zoom nếu điểm chạm nằm trong vùng tua hợp lệ; Pan chỉ thắng khi có dịch chuyển. Không dùng double-tap để reset về Fit.,Ảnh,,Spec v0.9: double-tap khi video > trạng thái mặc định chưa chốt; xem OD-016.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+44,13-Nov,Gesture,Surf-07,Mobile,Trampth2,Thao tác vuốt xuống detail ở Player Fullscreen => Thao tác vuốt theo hướng nào?,Update,,Inprogress,Đề xuất chốt: Full Player → Mini View dùng swipe dọc từ trên xuống tại vùng video trống; chỉ nhận khi hướng dọc là chủ đạo và video đang ở Fit. Không nhận khi bắt đầu trên control/vùng hệ thống hoặc khi đang zoom/pan.,,,Spec v0.9: Full Player → Mini View dùng vuốt dọc xuống; xem 6.7.1 và 6.10.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+45,13-Nov,Gesture,Chuyển kênh,Mobile,Trampth2,Vuốt về kênh đầu tiên/ kênh cuối cùng sẽ hành xử như thế nào?,Update,,Inprogress,Đề xuất (cần PTSP xác nhận): Không wrap-around. Vuốt vượt kênh đầu/cuối thì giữ nguyên kênh hiện tại và không hiển thị feedback đổi kênh thành công.,,,Spec v0.9: biên kênh đầu/cuối chưa chốt wrap-around; xem OD-006.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+46,13-Nov,Gesture,Fit/ Fill/ Zoom,Mobile,Trampth2,Đang zoom => Chuyển về player Not fullscreen sẽ như thế nào?,Update,,Inprogress,"Đề xuất chốt: Khi rời Full Player về Player không Fullscreen, reset zoom/pan về trạng thái mặc định Fit; không giữ offset hoặc tỷ lệ zoom cho lần mở Full Player tiếp theo.",,,Spec v0.9: chuyển khỏi Full Player reset zoom về mặc định; xem 6.6.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+47,13-Nov,Gesture,Double tap,Mobile,Trampth2,"Docs Surf-02
+'Không cộng dồn, không nối chuỗi bằng tap đơn, không dùng ngưỡng 0,5 giây.""
+=> Tức là mỗi thao tác Double tap sẽ hiện 10s không phải 20s 30s tùy theo số lượt double tap?",Confirm,,Inprogress,Đề xuất chốt: Mỗi chuỗi double-tap hợp lệ chỉ tua tối đa 10 giây thực tế; không cộng thành 20/30 giây và không nối thêm bằng tap đơn. Muốn tua tiếp phải thực hiện một double-tap mới độc lập.,,,"Spec v0.9: mỗi double-tap độc lập, tối đa 10 giây/lần, không cộng dồn; xem 6.3.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+48,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+49,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+50,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+51,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
